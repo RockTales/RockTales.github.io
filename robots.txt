@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rocktales.github.io/sitemap.xml
