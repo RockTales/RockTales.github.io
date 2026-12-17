@@ -37,6 +37,7 @@ select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);paddi
 .card h3{margin:0 0 10px;font-size:17px;line-height:1.4;color:#fff;font-weight:700}
 .card .meta{margin-top:auto;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:10px}
 .card .meta b{color:var(--txt);font-weight:600}
+.cmt{color:var(--link);margin-left:auto}
 .card a.more{margin-top:12px;display:inline-block;font-size:14px;font-weight:700;color:var(--acc)}
 .empty{color:var(--dim);padding:40px 0;text-align:center}
 
@@ -57,6 +58,7 @@ footer p{max-width:820px}
 .tcard h3 a:hover{color:var(--link);text-decoration:none}
 .tcard .tmeta{margin-top:auto;display:flex;gap:10px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);margin-left:14px;margin-right:14px;margin-bottom:12px;padding-top:9px}
 .tcard .tmeta b{color:var(--txt);font-weight:600}
+.tcard .tmeta .cmt{margin-left:0}
 
 .cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
 .cta-note{color:var(--dim);font-size:14px}
@@ -160,7 +162,7 @@ const renderTop = () => {
     `<div class="tcard">
        <div class="cwrap"><span class="rank">#${ix+1}</span>${coverHTML(i)}</div>
        <h3><a href="${i.u}" target="_blank" rel="noopener">${i.t}</a></h3>
-       <div class="tmeta"><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span><span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span></div>
+       <div class="tmeta"><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span><span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span><a class="cmt" href="${i.u}" target="_blank" rel="noopener">💬 Обсудить</a></div>
      </div>`).join('');
 };
 renderTop();
@@ -187,6 +189,7 @@ function render(){
       <div class="meta">
         <span>${dt.format(new Date(i.d+'T10:00:00'))}</span>
         ${i.nw?'<span><b class="num">новая</b> статья</span>':`<span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span>`}
+        <a class="cmt" href="${i.u}" target="_blank" rel="noopener">💬 Комментарии</a>
       </div>
       <a class="more" href="${i.u}" target="_blank" rel="noopener">Читать статью →</a>
     </article>`).join('');
