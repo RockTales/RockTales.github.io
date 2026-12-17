@@ -129,8 +129,7 @@ function render(){
       <h3>${i.t}</h3>
       <div class="meta">
         <span>${dt.format(new Date(i.d+'T10:00:00'))}</span>
-        <span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span>
-        <span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span>
+        ${i.nw?'<span><b class="num">новая</b> статья</span>':`<span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span>`}
       </div>
       <a class="more" href="${i.u}" target="_blank" rel="noopener">Читать статью →</a>
     </article>`).join('');
