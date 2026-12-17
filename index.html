@@ -71,11 +71,13 @@ footer p{max-width:820px}
     <p>Все публикации выходят в Дзене: <a href="https://dzen.ru/rock_bayki" target="_blank" rel="noopener">dzen.ru/rock_bayki</a>. Прежде чем закрыть эту вкладку — поставьте лайк какой-нибудь байке :)</p>
   </div>
 </footer>
-<script src="data.js"></script>
+<script src="data_a.js"></script>
+<script src="data_b.js"></script>
+<script src="data_c.js"></script>
 <script>
 (async()=>{
 try{
-const B=window.ROCK_BAIKI_DATA;
+const B=window.RB_PART1+window.RB_PART2+window.RB_PART3;
 const bin=Uint8Array.from(atob(B),c=>c.charCodeAt(0));
 const text=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
 const DATA=JSON.parse(text);
