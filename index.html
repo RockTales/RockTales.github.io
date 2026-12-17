@@ -151,12 +151,15 @@ document.getElementById('totals').innerHTML =
    <div><b class="num">${st.count}</b><span>статей</span></div>`;
 
 const topList = [...DATA.items].sort((a,b)=>b.f-a.f).slice(0,5);
-document.getElementById('topgrid').innerHTML = topList.map((i,ix)=>
-  `<div class="tcard">
-     <div class="cwrap"><span class="rank">#${ix+1}</span>${coverHTML(i)}</div>
-     <h3><a href="${i.u}" target="_blank" rel="noopener">${i.t}</a></h3>
-     <div class="tmeta"><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span><span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span></div>
-   </div>`).join('');
+function renderTop(){
+  document.getElementById('topgrid').innerHTML = topList.map((i,ix)=>
+    `<div class="tcard">
+       <div class="cwrap"><span class="rank">#${ix+1}</span>${coverHTML(i)}</div>
+       <h3><a href="${i.u}" target="_blank" rel="noopener">${i.t}</a></h3>
+       <div class="tmeta"><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span><span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span></div>
+     </div>`).join('');
+}
+renderTop();
 
 const grid = document.getElementById('grid');
 const qEl = document.getElementById('q');
@@ -202,7 +205,7 @@ function hexOf(i){ return i.u.split('/').pop(); }
       changed = true;
     }catch(e){}
   }));
-  if (changed) render();
+  if (changed){ render(); renderTop(); }
 })();
 
 }catch(e){document.getElementById("grid").innerHTML='<p style="padding:30px">Не удалось загрузить данные: '+e.message+'</p>';}
