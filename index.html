@@ -134,6 +134,10 @@ const bin=Uint8Array.from(atob(B),c=>c.charCodeAt(0));
 const text=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
 const DATA=JSON.parse(text);
 
+// Исправление ссылок на две свежие публикации 16.12 и 17.12 (настоящие hex восстановлены из кэша обложек)
+const UFIX = {'ayBK_CyA_UGI9Dpq':'6b204afc2c80fd4188f43a6a','ayF4sTPlfnkQZ1f3':'6b2178b133e57e79106757f7'};
+DATA.items.forEach(i=>{ const old=i.u.split('/').pop(); if(UFIX[old]) i.u = i.u.slice(0, i.u.length-old.length)+UFIX[old]; });
+
 const fmt = n => n >= 1e6 ? (n/1e6).toFixed(2).replace('.',',')+' млн' : n >= 1e3 ? (n/1e3).toFixed(1).replace('.',',')+' тыс.' : String(n);
 const dt = new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
 
@@ -151,12 +155,15 @@ document.getElementById('totals').innerHTML =
    <div><b class="num">${st.count}</b><span>статей</span></div>`;
 
 const topList = [...DATA.items].sort((a,b)=>b.f-a.f).slice(0,4);
-document.getElementById('topgrid').innerHTML = topList.map((i,ix)=>
-  `<div class="tcard">
-     <div class="cwrap"><span class="rank">#${ix+1}</span>${coverHTML(i)}</div>
-     <h3><a href="${i.u}" target="_blank" rel="noopener">${i.t}</a></h3>
-     <div class="tmeta"><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span><span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span></div>
-   </div>`).join('');
+const renderTop = () => {
+  document.getElementById('topgrid').innerHTML = topList.map((i,ix)=>
+    `<div class="tcard">
+       <div class="cwrap"><span class="rank">#${ix+1}</span>${coverHTML(i)}</div>
+       <h3><a href="${i.u}" target="_blank" rel="noopener">${i.t}</a></h3>
+       <div class="tmeta"><span><b class="num">${i.f.toLocaleString('ru-RU')}</b> дочит.</span><span><b class="num">${i.s.toLocaleString('ru-RU')}</b> показов</span></div>
+     </div>`).join('');
+};
+renderTop();
 
 const grid = document.getElementById('grid');
 const qEl = document.getElementById('q');
@@ -202,7 +209,7 @@ function hexOf(i){ return i.u.split('/').pop(); }
       changed = true;
     }catch(e){}
   }));
-  if (changed) render();
+  if (changed) { render(); renderTop(); }
 })();
 
 }catch(e){document.getElementById("grid").innerHTML='<p style="padding:30px">Не удалось загрузить данные: '+e.message+'</p>';}
