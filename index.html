@@ -17,76 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Рок-Байки — байки советского, русского и зарубежного рока">
-<style>
-:root{
-  --bg:#131016; --bg2:#1b1620; --card:#221b28; --line:#3a2f42;
-  --txt:#efe8e6; --dim:#a89aa8; --acc:#e5344b; --acc2:#f5c518; --link:#ff7a8a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-a{color:var(--link);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
-header.site{background:linear-gradient(180deg,#1e1119 0%,#131016 100%);border-bottom:3px solid var(--acc);padding:34px 0 26px}
-h1.brand{font-size:44px;font-weight:900;letter-spacing:2px;color:#fff;text-transform:uppercase;line-height:1.05}
-h1.brand em{font-style:normal;color:var(--acc)}
-.tagline{color:var(--dim);margin-top:8px;font-size:17px}
-.totals{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px}
-.totals div{border-left:3px solid var(--acc2);padding-left:12px}
-.totals b{display:block;font-size:24px;color:#fff}
-.totals span{color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:1px}
-.stat-note{color:var(--dim);font-size:13px;margin-top:12px}
-
-.hero{max-width:1080px;margin:0 auto;padding:0 20px}
-.hero img{width:100%;display:block;aspect-ratio:1200/320;object-fit:cover;object-position:50% 50%;border-radius:14px;border:1px solid var(--line)}
-
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;align-items:center}
-.controls input[type=search]{flex:1 1 260px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:11px 14px;border-radius:10px;font-size:15px;outline:none}
-.controls input[type=search]:focus{border-color:var(--acc)}
-select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font-size:14px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;transition:transform .12s,border-color .12s}
-.card:hover{transform:translateY(-2px);border-color:var(--acc)}
-.card h3{margin:0 0 10px;font-size:17px;line-height:1.4;color:#fff;font-weight:700}
-.card .meta{margin-top:auto;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:10px}
-.card .meta b{color:var(--txt);font-weight:600}
-.cmt{color:var(--link);margin-left:auto}
-.card a.more{margin-top:12px;display:inline-block;font-size:14px;font-weight:700;color:var(--acc)}
-.empty{color:var(--dim);padding:40px 0;text-align:center}
-
-footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--dim);font-size:13px}
-footer p{max-width:820px}
-
-.top{margin-top:36px}
-.top h2{font-size:26px;color:#fff;letter-spacing:.5px}
-.top .sub{color:var(--dim);margin:4px 0 18px;font-size:15px}
-.topgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,border-color .12s}
-.tcard:hover{transform:translateY(-2px);border-color:var(--acc)}
-.tcard .cwrap{position:relative}
-.tcard .cwrap .cover{margin:0;border-radius:0}
-.tcard .rank{position:absolute;top:10px;left:10px;z-index:3;background:rgba(19,16,22,.85);color:var(--acc2);font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;letter-spacing:1px}
-.tcard h3{margin:0;padding:12px 14px 4px;font-size:14.5px;line-height:1.4;font-weight:700}
-.tcard h3 a{color:#fff}
-.tcard h3 a:hover{color:var(--link);text-decoration:none}
-.tcard .tmeta{margin-top:auto;display:flex;gap:10px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);margin-left:14px;margin-right:14px;margin-bottom:12px;padding-top:9px}
-.tcard .tmeta b{color:var(--txt);font-weight:600}
-.tcard .tmeta .cmt{margin-left:0}
-
-.cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
-.cta-note{color:var(--dim);font-size:14px}
-.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid var(--acc);transition:filter .12s}
-.btn:hover{filter:brightness(1.12);text-decoration:none}
-.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--acc);filter:none}
-
-@media(max-width:600px){h1.brand{font-size:32px}.totals b{font-size:20px}.topgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:1000px){.topgrid{grid-template-columns:1fr 1fr}}
-
-</style>
+<link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="covers.css?v=3">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -134,12 +65,43 @@ footer p{max-width:820px}
       <option value="mins">Больше минут чтения</option>
     </select>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid">
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/ayF4sTPlfnkQZ1f3" target="_blank" rel="noopener">&laquo;Не вижу эту группу с другим вокалистом!&raquo;: почему Сергей Маврин поставил ультиматум и ушёл из &laquo;Арии&raquo; 🎸</a></h3><span class="sdate">17.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/ayBK_CyA_UGI9Dpq" target="_blank" rel="noopener">&laquo;Метал не пускали в эфир!&raquo;: как &laquo;Ария&raquo; обманула худсовет оперными ариями и прорвалась во &laquo;Взгляд&raquo; 📺</a></h3><span class="sdate">16.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b1e439dd866691b86b8b486" target="_blank" rel="noopener">&laquo;Мы стали чужими&raquo;: почему из &laquo;Алисы&raquo; ушли Шаталин и Нефёдов 🤘</a></h3><span class="sdate">15.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b1e19fec12342062d186d11" target="_blank" rel="noopener">&laquo;Наш рок — отстой!&raquo;: часть 2 — кого сам Юрий Хой считал лучшими 🤘</a></h3><span class="sdate">14.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b1d124be070563fc935f216" target="_blank" rel="noopener">&laquo;Всё украдено до нас&raquo;: 6 хитов СССР, которые круче оригиналов 🎶</a></h3><span class="sdate">13.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b1c849344a8ed567bb231b0" target="_blank" rel="noopener">&laquo;У края пропасти&raquo;: как в 1998-м Мулявина отлучили от его же &laquo;Песняров&raquo; 🎻</a></h3><span class="sdate">12.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b1ab39122c3dc274cb20fac" target="_blank" rel="noopener">&laquo;Это уже не Сектор!&raquo;: над чем Хой издевался в студии 2000 года 🤘</a></h3><span class="sdate">11.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b193d38b412ac2a66571356" target="_blank" rel="noopener">Тушино-91: как Metallica увидела, что СССР боится своих металлистов 🔥</a></h3><span class="sdate">10.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b17f57779e02d2fbb11e33c" target="_blank" rel="noopener">&laquo;Мы увольняем тебя, Стас!&raquo;: что стало с Gorky Park после Намина 🎸</a></h3><span class="sdate">09.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b16b59d3cf5bb02476fd9ee" target="_blank" rel="noopener">&laquo;Всё идёт по плану&raquo;: почему Летов сам убрал свой главный хит 🎤</a></h3><span class="sdate">08.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b13f263d7682b5cf80606d2" target="_blank" rel="noopener">&laquo;Запретить и размагнитить!&raquo;: за что в СССР резали хиты &laquo;Кино&raquo; и &laquo;Арии&raquo; 📜</a></h3><span class="sdate">06.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b128b1870b2484bdc32f04b" target="_blank" rel="noopener">&laquo;Гений одного риффа?&raquo;: за что критики разносят Джимми Пейджа 🎸</a></h3><span class="sdate">05.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b11536f590439557f1be36e" target="_blank" rel="noopener">&laquo;Ноты только мешают?&raquo;: 5 гениев рока без музыкальной школы 🎸</a></h3><span class="sdate">04.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b100e7d67dd4449baaac405" target="_blank" rel="noopener">&laquo;В СССР это не выйдет!&raquo;: как Цой тайно записал &laquo;Группу крови&raquo; для США 🔥</a></h3><span class="sdate">03.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b0eca69d83b0b03869df240" target="_blank" rel="noopener">&laquo;Ария остаётся с нами&raquo;: кто на самом деле бился за имя и песни группы ⚡️</a></h3><span class="sdate">02.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b0c57fb3a9fc34887e7a4e6" target="_blank" rel="noopener">&laquo;Брат! Денег нет!&raquo;: как раскол 1990 года похоронил &laquo;Чёрный Кофе&raquo; 🎸</a></h3><span class="sdate">01.12.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b089daeaf372f2ecaf46ad6" target="_blank" rel="noopener">&laquo;Хватит петь детский сад!&raquo;: 4 конфликта в &laquo;КиШ&raquo;, чуть не убивших группу 🎸</a></h3><span class="sdate">29.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b06b886c62ccd6122e1eb5e" target="_blank" rel="noopener">&laquo;Мы не друзья&raquo;: почему Дубинин и Кипелов так и не помирились 🎸</a></h3><span class="sdate">27.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b058f5ba4264217cef4ec69" target="_blank" rel="noopener">&laquo;Ты просто техник&raquo;: почему от Шевчука ушёл золотой состав ДДТ 🎸</a></h3><span class="sdate">25.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b02aa125e16dc5f0891aec4" target="_blank" rel="noopener">&laquo;Хой мстил мне, как мог&raquo;: за что лидер &laquo;Сектора Газа&raquo; выгнал гитариста 🎸</a></h3><span class="sdate">23.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b01b71264e34273976c3ae3" target="_blank" rel="noopener">Не такие уж и виртуозы? Как западные &laquo;боги гитары&raquo; хитрили в студии 🎸</a></h3><span class="sdate">21.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b014c31bd47565203d1cfcf" target="_blank" rel="noopener">Позаимствовали у СССР? 6 русских хитов, которые присвоили западные звёзды</a></h3><span class="sdate">21.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6b003c328dd59d0778d743bd" target="_blank" rel="noopener">Украли у Запада? 5 хитов &laquo;Кино&raquo; и &laquo;Алисы&raquo; с чужой музыкой</a></h3><span class="sdate">20.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6afd6371b166fa1e74334537" target="_blank" rel="noopener">Все голоса &laquo;Арии&raquo;: от Кипелова до тайных записей Булгакова</a></h3><span class="sdate">18.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6afc1b308b79156f70dcea14" target="_blank" rel="noopener">Не только &laquo;Вологда&raquo;: как &laquo;Песняры&raquo; рвали залы в США</a></h3><span class="sdate">17.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6af6c524a8a0411d57279bec" target="_blank" rel="noopener">&laquo;Он вообще не умеет играть&raquo;: за что разнесли Марка Нопфлера</a></h3><span class="sdate">13.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6af57b01ad99f35086c7e05a" target="_blank" rel="noopener">Брак на 12,5 млн: как &laquo;Мелодия&raquo; издала черновик &laquo;Круиза&raquo;</a></h3><span class="sdate">12.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6af41a01aa0d9d40fdde30ad" target="_blank" rel="noopener">Обманули цензуру СССР: как &laquo;Ария&raquo; тайно записала дебютник</a></h3><span class="sdate">11.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6af2d93f6275f93a7efac6b0" target="_blank" rel="noopener">Обратная сторона &laquo;Героя асфальта&raquo;: кто забрал деньги &laquo;Арии&raquo;</a></h3><span class="sdate">10.11.2026</span></article>
+<article class="card"><h3><a href="https://dzen.ru/media/id/61955156a9900a5adfec34bc/6af1b9ea278b0a278714c027" target="_blank" rel="noopener">Попса или скрытый рок? За что в СССР травили Юрия Антонова</a></h3><span class="sdate">09.11.2026</span></article>
+  </div>
   <p class="empty" id="empty" hidden>Ничего не нашлось — попробуйте другое слово.</p>
 </main>
 <footer>
   <div class="wrap">
-    <p>Материалы подготовлены на основе информации из открытых источников исключительно в ознакомительных целях. Полные тексты — в Дзене. Статистика — по данным кабинета Дзена, статьи канала за период <span id="stat-period"></span>.</p>
+    <p>Материалы подготовлены на основе информации из открытых источников исключительно в ознакомительных целях. Полные тексты — в Дзене. Статистика — по данным кабинета Дзена, статьи канала за период <span id="stat-period">11.07.2026–17.12.2026</span>.</p>
     <p>Полный каталог всех 159 статей — <a href="catalog.html">часть 1</a> · <a href="catalog-2.html">часть 2</a>.</p>
     <p>Вопросы сотрудничества и предложения — <a href="mailto:musicfoods@yandex.ru">musicfoods@yandex.ru</a>.</p>
     <p>Мы в ОК: <a href="https://ok.ru/rockbay" target="_blank" rel="noopener">ok.ru/rockbay</a>.</p>
