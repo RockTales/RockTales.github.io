@@ -137,6 +137,25 @@ function render(){
 }
 render();
 
+// Подгрузка обложек из covers/<hex>.txt (файл содержит URL Дзен-CDN или data-URI)
+function hexOf(i){ return i.u.split('/').pop(); }
+(async()=>{
+  const groups = {};
+  DATA.items.filter(i=>!i.img).forEach(i=>{ const h=hexOf(i); (groups[h]=groups[h]||[]).push(i); });
+  let changed = false;
+  await Promise.all(Object.keys(groups).map(async h=>{
+    try{
+      const r = await fetch('covers/'+h+'.txt', {cache:'force-cache'});
+      if(!r.ok) return;
+      const uri = (await r.text()).trim();
+      if(!uri) return;
+      groups[h].forEach(i=>{ i.img = uri; });
+      changed = true;
+    }catch(e){}
+  }));
+  if (changed) render();
+})();
+
 }catch(e){document.getElementById("grid").innerHTML='<p style="padding:30px">Не удалось загрузить данные: '+e.message+'</p>';}
 })();
 </script>
