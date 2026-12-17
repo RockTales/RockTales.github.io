@@ -145,7 +145,7 @@ function hexOf(i){ return i.u.split('/').pop(); }
   let changed = false;
   await Promise.all(Object.keys(groups).map(async h=>{
     try{
-      const r = await fetch('covers/'+h+'.txt', {cache:'force-cache'});
+      const r = await fetch('covers/'+h+'.txt', {cache:'no-store'});
       if(!r.ok) return;
       const uri = (await r.text()).trim();
       if(!uri) return;
