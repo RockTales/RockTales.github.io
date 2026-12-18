@@ -17,4 +17,7 @@
       ym(115174681,'reachGoal','goto_dzen');
     }
   },true);
+  if(/catalog(-2)?\.html?$/.test(location.pathname)){
+    try{ ym(115174681,'reachGoal','catalog'); }catch(e){}
+  }
 })();
