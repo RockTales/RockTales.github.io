@@ -107,3 +107,91 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .dz-block p:last-child{margin:0;}
 
 .ch1{font-family:'Oswald',sans-serif;font-size:30px;letter-spacing:1px;margin:26px 0 10px;color:#fff;text-transform:uppercase}
+/* ===== ДИЗАЙН v9 (вариант 3, светлые карточки) — из макета v13 ===== */
+.hero{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
+.hero:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:120px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,rgba(13,84,112,0) 30%,#0d5470 97%);pointer-events:none}
+.btn{display:inline-block;background:#f5c518;color:#231a15;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid #f5c518;transition:filter .12s}
+.to-top{position:fixed;right:18px;bottom:74px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.to-bottom{position:fixed;right:18px;bottom:18px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.refL{background:#cddce2;border:1px solid #7fa8bc;box-shadow:0 8px 18px rgba(0,20,35,.25);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:#1c1a1f;transition:transform .12s,box-shadow .12s}
+.refL:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.refL .cov{display:block;overflow:hidden;position:relative}
+.refL .cov img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
+.refL:hover .cov img{transform:scale(1.03)}
+.refL .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.refL .rub{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#22434f}
+.refL h3{font-family:'Oswald',sans-serif;font-size:18.5px;line-height:1.3;font-weight:600;letter-spacing:.2px}
+.refL h3 a{color:#1c1a1f}
+.refL h3 a:hover{color:var(--acc);text-decoration:none}
+.refL p.d{color:#4a4550;font-size:14px;line-height:1.5}
+.refL .when{margin-top:auto;padding-top:10px;border-top:1px solid #7fa8bc;color:#22434f;font-size:13.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.refL .badge{position:absolute;top:10px;right:10px;z-index:3}
+.tcardL{background:#cddce2;border:1px solid #7fa8bc;box-shadow:0 8px 18px rgba(0,20,35,.25);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#1c1a1f;transition:transform .12s,box-shadow .12s}
+.tcardL:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.38)}
+.tcardL .cwrapL{position:relative;overflow:hidden}
+.tcardL .cwrapL img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
+.tcardL:hover .cwrapL img{transform:scale(1.03)}
+.tcardL .rankL{position:absolute;top:10px;left:10px;z-index:3;background:rgba(19,16,22,.85);color:var(--acc2);font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;letter-spacing:1px}
+.tcardL h3{font-family:'Oswald',sans-serif;margin:0;padding:12px 14px 4px;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:.2px}
+.tcardL h3 a{color:#1c1a1f}
+.tcardL h3 a:hover{color:var(--acc);text-decoration:none}
+.tcardL .tmetaL{margin-top:auto;display:flex;gap:10px;color:#22434f;font-size:13.5px;border-top:1px solid #7fa8bc;margin-left:14px;margin-right:14px;margin-bottom:12px;padding-top:9px}
+.tcardL .tmetaL b{color:#1c1a1f;font-weight:700}
+.tcardL .cmtL{margin-left:auto}
+.vsec{margin:34px 0 6px}
+.vsec h2{font-family:'Oswald',sans-serif;font-size:28px;color:#fff;letter-spacing:1px;text-transform:uppercase}
+.vsec h2 em{font-style:normal;color:var(--acc)}
+.vsec .sub{color:var(--dim);margin:4px 0 18px;font-size:15px}
+.vsec .allv{color:var(--acc2);font-weight:700;font-size:14px}
+.gplay{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(229,52,75,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 6px 26px rgba(229,52,75,.45);transition:transform .15s,background .15s}
+.gplayer{position:relative}
+.gpframe{position:relative;aspect-ratio:16/9;background:#0a080c}
+.gpframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gclose{margin:10px 14px 14px;align-self:flex-start;font-size:13.5px}
+.gmeta{margin-top:auto;display:flex;flex-direction:column;gap:7px;padding:12px 14px 13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.gmeta b{color:var(--txt);font-weight:600}
+.gart{font-family:'Oswald',sans-serif;font-size:14.5px;line-height:1.4;font-weight:500;color:#fff;letter-spacing:.2px}
+.gart:hover{color:var(--link);text-decoration:none}
+/* ===== LIGHT THEME (v4): общий фон светлый, карточки белые ===== */
+:root{--bg:#07516e;--bg2:#0a5c7a;--card:#cddce2;--txt:#f2f7fa;--dim:#9fc3d4;--line:#2e7391;--link:#ff8a97}
+body{background:var(--bg);color:var(--txt)}
+header.site{background:linear-gradient(180deg,#0d5470 0%,#053c54 100%);border-bottom:3px solid var(--acc);max-width:1080px;margin:0 auto;border-radius:14px}
+.ticker{background:#04425c;border-color:#1d6a8c}
+.top h2,.vsec h2,.about h2,.ch1{color:#f2f7fa}
+.card h3,.c h3{color:#1c2a33}
+.card .desc,.c .desc{color:#33454e}
+.about p{color:#d5e3ea}
+.card:hover,.c:hover,.tcardL:hover,.refL:hover,.vcardL:hover{box-shadow:0 14px 30px rgba(0,25,40,.35)}
+.tags button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);color:#e8f1f5}
+.tags button:hover,.tags button.on{border-color:#ff8a97;color:#ff8a97}
+.rc{color:#d5e3ea}
+/* видео-карточки в дизайне refL (вариант 3) */
+.vcardL{background:#cddce2;border:1px solid #7fa8bc;box-shadow:0 8px 18px rgba(0,20,35,.25);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.vcardL .cov{position:relative;display:block;overflow:hidden}
+.vcardL .cov img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
+.vcardL .cov:hover img{transform:scale(1.03)}
+.vcardL .vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(229,52,75,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 26px rgba(229,52,75,.45);pointer-events:none}
+.vcardL .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vcardL .rub{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#22434f}
+.vcardL h3{font-family:'Oswald',sans-serif;font-size:18.5px;line-height:1.3;font-weight:600;letter-spacing:.2px;margin:0}
+.vcardL h3 a{color:#1c1a1f;text-decoration:none}
+.vcardL h3 a:hover{color:var(--acc);text-decoration:none}
+.vcardL .when{margin-top:auto;padding-top:10px;border-top:1px solid #7fa8bc;color:#22434f;font-size:13.5px}
+.vcardL .when b{color:#1c2a33;font-weight:700}
+.vcardL .when a{color:#1c2a33;font-weight:600;text-decoration:none}
+.vcardL .when a:hover{color:var(--acc);text-decoration:none}
+.vcardL .badge{position:absolute;top:10px;right:10px;z-index:3}
+/* === Правки по фидбеку 20.12: футер-кнопки, мета, CTA === */
+footer .soc{background:#cddce2;border-color:#7fa8bc;color:#073043}
+footer .soc:hover{color:#073043}
+.dzgo{margin-left:auto;color:#073043;font-weight:700;font-size:13.5px;white-space:nowrap}
+.dzgo:hover{color:var(--acc)}
+header.site{border-bottom-color:#f5c518}
+.refL .dzgo,.tcardL .dzgo{opacity:0;transition:opacity .12s}
+.refL:hover .dzgo,.tcardL:hover .dzgo{opacity:1}
+@media[(hover:none){
+.refL .dzgo,.tcardL .dzgo{opacity:1}
+}
+.card h3 a,.c h3 a{color:#1c2a33;text-decoration:none}
+.card h3 a:hover,.c h3 a:hover{color:var(--acc)}
+.refL .cov .cover,.tcardL .cwrapL .cover{margin:0;border-radius:0;height:100%;min-height:150px}
