@@ -1,6 +1,9 @@
 /* ============================================================
-   rb-video.js (v2) — блок «Прямые гости: видео + статья» на главной
+   rb-video.js (v3) — блок «Топ видеотеки: видео + статья» на главной
    Сайт «Рок-Байки» (rocktales.github.io)
+   v3 (19.12): название блока «Топ видеотеки» (вместо прежнего, звучало плохо);
+   на карточки поставлены НАСТОЯЩИЕ обложки роликов VK (og:image из m.vk.com,
+   отдаются с Referer сайта; градиент остаётся под картинкой как фолбэк).
    v2 (19.12): секция получает id="vblock" — в v1 стили #vblock …
    умирали после outerHTML-замены (заголовок рендерился дефолтом);
    бэдж «🔥 Топ» — глобальный .badge (как на статичных карточках); названия и ссылки на байку —
@@ -11,8 +14,8 @@
    Порядок заливки: залить ПОСЛЕ videos.html (ссылка «вся видеотека»
    ведёт на него); обновление состава карточек — ежемесячная ревизия
    Правил 32 п.8. Отбор: топ по просмотрам VK, ≤1 карточки на группу.
-   Механика: фасад-постер без картинок (нулевой вес), плеер VK —
-   только по клику. Правило 32 п.7.
+   Механика: обложка — lazy-<img> с CDN VK, плеер VK — только по
+   клику. Правило 32 п.7.
    ============================================================ */
 (function(){
   var host = document.getElementById('vblock');
@@ -24,18 +27,21 @@
      a:'Как «Коррозия Металла» устроила ад в прямом эфире госканала: Самый дикий скандал в истории нашего ТВ',
      u:'https://dzen.ru/media/id/61955156a9900a5adfec34bc/6a7758d72b1b772b7a2f410d',
      oid:'-208196893', id:'456239278', h:'2b19b0c216158aae',
+     img:'https://sun9-54.vkuserphoto.ru/impg/KZ07cN-UOhfwDmwAgc8UbCkXq9ChDlx_OrOEsA/I2f-2JLWZ9c.jpg?size=800x450&quality=95&keep_aspect_ratio=1&background=000000&sign=8d27912d988918d3db0ebd9d70a6ed23&type=video_thumb',
      g:'linear-gradient(135deg,#41131a 0%,#1e080b 62%,#100405 100%)'},
     {b:'METALLICA', r:'Live in Moscow (1991) · Тушино',
      v:4319, l:44,
      a:'ОМОН, вертолёты и ревущая толпа: как Metallica играла в СССР',
      u:'https://dzen.ru/media/id/61955156a9900a5adfec34bc/6a51e16e60be554a34ec9c73',
      oid:'-208196893', id:'456239059', h:'90e43d78d766c09c',
+     img:'https://sun9-45.vkuserphoto.ru/impg/F4S12Ehe4DGciXNt83neWNS1-Zo4rZtkEIoGVQ/wK5pwy5ZGxE.jpg?size=1280x720&quality=95&sign=900575cfc29ead2eb9d2fc266e875655&type=video_thumb',
      g:'linear-gradient(135deg,#2c323c 0%,#14161c 62%,#0c0d11 100%)'},
     {b:'SEPULTURA', r:'Under Siege (Live in Barcelona 1991)',
      v:3468, l:76,
      a:'Дикий драйв 1991-го: как Sepultura взорвала зал в Барселоне',
      u:'https://dzen.ru/media/id/61955156a9900a5adfec34bc/6a51e53121064f139a8ce744',
      oid:'-208196893', id:'456239047', h:'07b193a6f8ce57a8',
+     img:'https://sun9-7.vkuserphoto.ru/impg/-BchVejBqLx9LVPNHq0tzgBJSn8Yrhx86SgB-w/gVKQsFwFbv4.jpg?size=1280x720&quality=95&sign=8f70fe7483bce98e4e5a90afe8e43fe5&type=video_thumb',
      g:'linear-gradient(135deg,#2d2d1f 0%,#14140d 62%,#0c0c08 100%)'}
   ];
 
@@ -54,6 +60,7 @@
     '.vcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,border-color .12s,box-shadow .12s}',
     '.vcard:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 24px rgba(0,0,0,.35)}',
     '.gposter{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;cursor:pointer;overflow:hidden;padding:0;text-align:left;background-color:#181219;font-family:inherit}',
+    '.gposter .gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
     '.gposter .gscrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,9,.3) 0%,rgba(10,6,9,0) 38%,rgba(10,6,9,.8) 100%)}',
     '.gposter .gfilm{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px)}',
     '.gposter .ggrain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:5px 5px;opacity:.3;mix-blend-mode:overlay}',
@@ -74,13 +81,14 @@
   ].join('\n');
   document.head.appendChild(css);
 
-  var html = '<section id="vblock" class="vsec" aria-label="Прямые гости: видео и статья">'
-    + '<h2>Прямые <em>гости</em> · видео и статья</h2>'
+  var html = '<section id="vblock" class="vsec" aria-label="Топ видеотеки: видео и статья">'
+    + '<h2>Топ <em>видеотеки</em> · видео и статья</h2>'
     + '<p class="sub">Три самых просматриваемых ролика видеотеки — каждый привязан к своей байке<span class="allvwrap"></span></p>'
     + '<div class="vgrid3">'
     + V.map(function(d){
         return '<article class="vcard">'
           + '<button class="gposter" style="background-image:' + d.g + '" aria-label="Включить видео: ' + esc(d.b) + '" data-oid="' + d.oid + '" data-vid="' + d.id + '" data-h="' + d.h + '">'
+          + '<img class="gimg" src="' + esc(d.img) + '" alt="" loading="lazy" decoding="async">'
           + '<span class="gscrim"></span><span class="gfilm"></span>'
           + '<span class="badge">🔥 Топ</span>'
           + '<span class="gband">' + esc(d.b) + '</span>'
