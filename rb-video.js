@@ -3,7 +3,7 @@
    Сайт «Рок-Байки» (rocktales.github.io)
    v2 (19.12): секция получает id="vblock" — в v1 стили #vblock …
    умирали после outerHTML-замены (заголовок рендерился дефолтом);
-   бэдж «ПРЯМОЕ» — глобальный .badge; названия и ссылки на байку —
+   бэдж «🔥 Топ» — глобальный .badge (как на статичных карточках); названия и ссылки на байку —
    Oswald, как в карточках сайта; мета — как .tmeta.
    Фикс дублирования плеера: .gposter{display:block} перебивал
    атрибут hidden — вместо hidden используется style.display,
@@ -82,7 +82,7 @@
         return '<article class="vcard">'
           + '<button class="gposter" style="background-image:' + d.g + '" aria-label="Включить видео: ' + esc(d.b) + '" data-oid="' + d.oid + '" data-vid="' + d.id + '" data-h="' + d.h + '">'
           + '<span class="gscrim"></span><span class="gfilm"></span>'
-          + '<span class="badge">ПРЯМОЕ</span>'
+          + '<span class="badge">🔥 Топ</span>'
           + '<span class="gband">' + esc(d.b) + '</span>'
           + '<span class="grest">' + esc(d.r) + '</span>'
           + '<span class="gplay" aria-hidden="true">▶</span>'
