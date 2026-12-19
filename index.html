@@ -65,6 +65,7 @@
     <p class="sub">Четыре байки, которые дочитывают чаще всего — идеальный старт, если вы здесь впервые.</p>
     <div class="topgrid" id="topgrid"></div>
   </section>
+  <div id="vblock" hidden></div>
   <div class="tags" id="tags">
     <button type="button" data-q="">Все</button>
     <button type="button" data-q="Ария">Ария</button>
@@ -241,7 +242,7 @@ function render(){
   else list.sort((a,b)=> b.d.localeCompare(a.d));
   document.getElementById('empty').hidden = list.length>0;
   grid.innerHTML = list.map(i=>{
-    const bg = i.s > 20000 ? '<span class="badge">🔥 Топ</span>' : (i.c > 100 ? '<span class="badge">💬 100+</span>' : '');
+    const bg = i.s > 2000 ? '<span class="badge">🔥 Топ</span>' : (i.c > 100 ? '<span class="badge">💬 100+</span>' : '');
     return `<article class="card">
       ${bg}
       ${coverHTML(i)}
@@ -278,5 +279,5 @@ function hexOf(i){ return i.u.split('/').pop(); }
 }catch(e){document.getElementById("grid").innerHTML='<p style="padding:30px">Не удалось загрузить данные: '+e.message+'</p>';}
 })();
 </script>
-<script src="rb-goal.js"></script></body>
+<script src="rb-goal.js"></script><script src="rb-video.js"></script></body>
 </html>
