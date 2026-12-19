@@ -20,4 +20,6 @@
   if(/catalog(-2)?\.html?$/.test(location.pathname)){
     try{ ym(115174681,'reachGoal','catalog'); }catch(e){}
   }
+
+  try{if(document.referrer&&/dzen\.ru|\.dzen\.ru/i.test(document.referrer)){ym(115174681,'reachGoal','zt_arrival');}}catch(e){}
 })();
