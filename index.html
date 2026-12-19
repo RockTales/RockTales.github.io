@@ -242,7 +242,7 @@ function render(){
   else list.sort((a,b)=> b.d.localeCompare(a.d));
   document.getElementById('empty').hidden = list.length>0;
   grid.innerHTML = list.map(i=>{
-    const bg = i.s > 2000 ? '<span class="badge">🔥 Топ</span>' : (i.c > 100 ? '<span class="badge">💬 100+</span>' : '');
+    const bg = i.s > 20000 ? '<span class="badge">🔥 Топ</span>' : (i.c > 100 ? '<span class="badge">💬 100+</span>' : '');
     return `<article class="card">
       ${bg}
       ${coverHTML(i)}
