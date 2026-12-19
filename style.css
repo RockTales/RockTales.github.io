@@ -28,13 +28,13 @@ h1.brand em{font-style:normal;color:var(--acc)}
 select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font-size:14px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0 40px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;transition:transform .12s,border-color .12s,box-shadow .12s}
-.card:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.card h3{font-family:'Oswald',sans-serif;margin:0 0 10px;font-size:17.5px;line-height:1.4;color:#fff;font-weight:500;letter-spacing:.2px}
-.card .meta{margin-top:auto;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:10px}
-.card .meta b{color:var(--txt);font-weight:600}
+.card, .c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;transition:transform .12s,border-color .12s,box-shadow .12s}
+.card:hover, .c:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.card h3, .c h3{font-family:'Oswald',sans-serif;margin:0 0 10px;font-size:17.5px;line-height:1.4;color:#fff;font-weight:500;letter-spacing:.2px}
+.card .meta, .c .meta{margin-top:auto;color:var(--dim);font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.card .meta b, .c .meta b{color:var(--txt);font-weight:600}
 .cmt{color:var(--link);margin-left:auto}
-.card a.more{margin-top:12px;display:inline-block;font-size:14px;font-weight:700;color:var(--acc)}
+.card a.more, .c a.more{margin-top:12px;display:inline-block;font-size:14px;font-weight:700;color:var(--acc)}
 .empty{color:var(--dim);padding:40px 0;text-align:center}
 
 footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--dim);font-size:13px}
@@ -66,7 +66,7 @@ footer p{max-width:820px}
 @media(max-width:600px){h1.brand{font-size:32px}.totals b{font-size:20px}.topgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:1000px){.topgrid{grid-template-columns:1fr 1fr}}
 
-.card .sdate{margin-top:auto;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:10px}
+.card .sdate, .c .sdate, .card .s, .c .s{margin-top:auto;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:10px}
 
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .tags button{background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-size:13.5px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:border-color .12s,background .12s}
@@ -94,7 +94,7 @@ footer .soc{display:inline-block;background:var(--card);border:1px solid var(--l
 footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 
 /* --- v6: desc + filters --- */
-.card .desc{color:#d9d9d9;font-size:14px;line-height:1.45;margin:6px 0 8px;}
+.card .desc, .c .desc, .card .d, .c .d{color:#d9d9d9;font-size:14px;line-height:1.45;margin:6px 0 8px;}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;}
 .filters select{background:#1a1a1a;color:#eee;border:1px solid #555;border-radius:6px;padding:6px 10px;font-size:14px;max-width:48%;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
@@ -103,3 +103,5 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .dz-block{margin:24px 0;padding:14px;border:1px solid #555;border-radius:10px;}
 .dz-block p{margin:0 0 8px;font-size:16px;}
 .dz-block p:last-child{margin:0;}
+
+.ch1{font-family:'Oswald',sans-serif;font-size:30px;letter-spacing:1px;margin:26px 0 10px;color:#fff;text-transform:uppercase}
