@@ -21,7 +21,7 @@
     "baseline_scope": "поле baseline фиксирует состояние на дату captured; при следующем обновлении данных обновлять baseline"
   },
   "baseline": {
-    "captured": "2026-12-20T12:55:05+03:00",
+    "captured": "2026-12-20T13:04:12+03:00",
     "source": "dzen_stat_2026-07-11_2026-12-20.xlsx (01:58 МСК, обработана ночной вкаткой v9)",
     "rb_stats": {
       "count": 162,
@@ -35,14 +35,6 @@
       "index.html": {
         "bytes": 38220,
         "blob_sha1": "d3732972ffa4bd54b53eb320561ef9d26407d3d3"
-      },
-      "catalog.html": {
-        "bytes": 44212,
-        "blob_sha1": "bfb1bc7a4bc873bdbd8a194cea488bf5b7b224d1"
-      },
-      "catalog-2.html": {
-        "bytes": 43850,
-        "blob_sha1": "f57f94ed78200439c5fee8886c795dfac514416b"
       },
       "robots.txt": {
         "bytes": 65,
@@ -107,6 +99,16 @@
       "data_i.js": {
         "bytes": 19,
         "blob_sha1": "5e6247e450885ee6ef757f2051da1b1333510ebe"
+      },
+      "catalog.html": {
+        "bytes": 45069,
+        "blob_sha1": "4a1365bba7f81cff4afe0c30332fa643b89a0da4",
+        "note": "патч Метрики — заливается вместе с этим конфигом"
+      },
+      "catalog-2.html": {
+        "bytes": 44707,
+        "blob_sha1": "78a5827140bb831d44d6cf63506143a5bb4b0af2",
+        "note": "патч Метрики — заливается вместе с этим конфигом"
       }
     }
   }
