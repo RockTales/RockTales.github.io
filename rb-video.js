@@ -1,11 +1,15 @@
 /* ============================================================
-   rb-video.js (v5) — блок «Топ видеотеки: видео и статья» на главной
+   rb-video.js (v6) — блок «Топ видеотеки: видео и статья» на главной
    Сайт «Рок-Байки» (rocktales.github.io)
    v5 (20.12): клик по обложке открывает плеер VK inline (iframe
    video_ext + кнопка «← Свернуть») — механика v3 в дизайне vcardL;
    клик по «→ статья» ведёт на статью в Дзене. Сетка .vgrid3 и сброс
    кнопки-обложки — в style.css v10. Ссылка «вся видеотека» появляется,
    только если videos.html существует.
+   v6 (20.12): фикс «сколько кликнешь — столько плееров»: обложка
+   скрывается через style.display (hidden перебивается CSS-правилом
+   .vcardL .cov{display:block}), повторный клик по уже открытой
+   карточке ничего не делает (guard .gplayer).
    Порядок заливки: после style.css v10. Обновление состава карточек —
    ежемесячная ревизия Правил 32 п.8. Отбор: топ по просмотрам VK,
    не более одной карточки на группу.
@@ -52,13 +56,15 @@
   document.addEventListener('click',function(e){
     var p=e.target.closest('.cov');
     if(p&&p.closest('.vcardL')){
+      var card=p.closest('.vcardL');
+      if(card.querySelector('.gplayer')) return;
       var wrap=document.createElement('div');
       wrap.className='gplayer';
       wrap.innerHTML='<div class="gpframe"><iframe src="https://vkvideo.ru/video_ext.php?oid='+p.dataset.oid
         +'&id='+p.dataset.vid+'&hash='+p.dataset.h+'&hd=3" '
         +'allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe></div>'
         +'<button class="gclose btn ghost" type="button">← Свернуть</button>';
-      p.hidden=true;
+      p.style.display='none';
       p.after(wrap);
       return;
     }
@@ -66,7 +72,7 @@
     if(x){
       var card2=x.closest('.vcardL');
       card2.querySelector('.gplayer').remove();
-      card2.querySelector('.cov').hidden=false;
+      card2.querySelector('.cov').style.display='';
     }
   });
   fetch('videos.html',{method:'HEAD'}).then(function(r){
