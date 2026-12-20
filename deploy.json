@@ -11,7 +11,7 @@
     "author_name": "Рок-Байки"
   },
   "deploy_procedure": {
-    "who_pushes": "автор — через интерфейс GitHub; Алиса готовит файл и отдаёт карточкой с указанием пути",
+    "who_pushes": "Алиса — через GitHub API (github-b2b) по указанию автора 20.12 «Загружай всё сама»; при возобновлении самозаливки автором — вернуть прежний режим",
     "push_limit": "аргументы свыше ~31.5К символов молча обрезаются — большие файлы пушить частями",
     "after_push_checks": [
       "подождать ~60 секунд",
@@ -21,20 +21,20 @@
     "baseline_scope": "поле baseline фиксирует состояние на дату captured; при следующем обновлении данных обновлять baseline"
   },
   "baseline": {
-    "captured": "2026-12-20T13:55:00+03:00",
-    "source": "dzen_stat_2026-07-11_2026-12-20.xlsx (01:58 МСК, обработана ночной вкаткой v9); 13:53 МСК 20.12 — в каталоги возвращены 2 статьи вне окна 80+80 («ОМОН, вертолёты…» и «Грызня окончена»), rb-filter.js v10",
+    "captured": "2026-12-20T21:34:00+03:00",
+    "source": "dzen_stat_2026-07-11_2026-12-19.xlsx (19.12 11:54 МСК, 314 880 б, обработана вечерней вкаткой 21:00 МСК)",
     "rb_stats": {
-      "count": 162,
-      "shows": 2531387,
-      "finishes": 262140,
-      "minutes": 271306,
-      "comments": 10869,
+      "count": 164,
+      "shows": 2546020,
+      "finishes": 263270,
+      "minutes": 272617,
+      "comments": 10937,
       "until": "2026-12-20"
     },
     "files": {
       "index.html": {
-        "bytes": 38220,
-        "blob_sha1": "d3732972ffa4bd54b53eb320561ef9d26407d3d3"
+        "bytes": 38852,
+        "blob_sha1": "a253d32f932c9627900e13593a98f3171cbaece9"
       },
       "robots.txt": {
         "bytes": 65,
@@ -45,8 +45,8 @@
         "blob_sha1": "ea87b4efc113be05259a56cbe267962098c7c4e3"
       },
       "updates.js": {
-        "bytes": 8606,
-        "blob_sha1": "24553a0aead704f6bcf197f0e411b0d7b0c65c00"
+        "bytes": 8693,
+        "blob_sha1": "779c437931917e4d2a50aaafabfad7bfd5cd6989"
       },
       "style.css": {
         "bytes": 16668,
@@ -61,54 +61,54 @@
         "blob_sha1": "c16df3b8bdbb2d2c9471b5fd1aee3eab2f4e9f26"
       },
       "rb-filter.js": {
-        "bytes": 4036,
-        "blob_sha1": "0d1616c7f125875ed0bbcd9ea8a60c11033c6c44",
+        "bytes": 4057,
+        "blob_sha1": "26bdf23294d5cacce52d7c11e46ac738b46109a9",
         "note": "13:53 МСК 20.12 — v10: позиции 80/81 (Metallica/Megadeth; эпоха 1990-е) для двух возвращённых карточек; копия = live v9 + 2 правки карт M2/E2"
       },
       "data_a.js": {
-        "bytes": 8861,
-        "blob_sha1": "ea058d710b67991c220c05b4d3c15b26f27943f1"
+        "bytes": 8862,
+        "blob_sha1": "451f4d5d015c3de6c819e69d64db22b8764debc7"
       },
       "data_b.js": {
-        "bytes": 8861,
-        "blob_sha1": "70cf42ad01b6a3af4ecc500cbae2bc30937a6724"
+        "bytes": 8862,
+        "blob_sha1": "bde172a26e1f7a4de30f694079203e04b5cbce06"
       },
       "data_c.js": {
         "bytes": 8862,
-        "blob_sha1": "e3083e96dcc887827a8d4047039fc29312e96313"
+        "blob_sha1": "4f12c5bb63cd43afb974be9442cfc9b59b8eff6d"
       },
       "data_d.js": {
-        "bytes": 8861,
-        "blob_sha1": "579352ddbadc7d03b2621285b85da9d7031c4de8"
+        "bytes": 8862,
+        "blob_sha1": "25bd179bd2f61a0ef81fba0382470798ae9830ae"
       },
       "data_e.js": {
-        "bytes": 8861,
-        "blob_sha1": "b27d4feb58206d0f962020d3b261e68e92881750"
+        "bytes": 8862,
+        "blob_sha1": "85e424fb5852b05a3f62e62e4ccfcb13a9bdceef"
       },
       "data_f.js": {
-        "bytes": 8861,
-        "blob_sha1": "42a5b462e9910f77ff90d4c97686d41ce538b257"
+        "bytes": 8862,
+        "blob_sha1": "7572b16c795b97def9ab0497ec185ee215f8856b"
       },
       "data_g.js": {
-        "bytes": 8861,
-        "blob_sha1": "3b145b145da281a27bc09038dd63021a0f4c6905"
+        "bytes": 8862,
+        "blob_sha1": "48600941303e759cd9f2478135641f06a2b8b8d3"
       },
       "data_h.js": {
-        "bytes": 8857,
-        "blob_sha1": "97b92d4618269516c048dac1acc5535c192218ed"
+        "bytes": 9746,
+        "blob_sha1": "7cfd8c839e524b826ceb651e738d92ae65865093"
       },
       "data_i.js": {
-        "bytes": 19,
-        "blob_sha1": "5e6247e450885ee6ef757f2051da1b1333510ebe"
+        "bytes": 904,
+        "blob_sha1": "ceb6afcf470460ce2d0839a4c6873ee297416690"
       },
       "catalog.html": {
-        "bytes": 45070,
-        "blob_sha1": "64072b1b7b3e6b20caaddabb5082dde8db3c874d",
+        "bytes": 44961,
+        "blob_sha1": "3c15177fc805ebe99ea618d9126209d9a0be741e",
         "note": "13:53 МСК 20.12 — rb-filter.js?v=10; каталог 80 карточек (не менялся)"
       },
       "catalog-2.html": {
-        "bytes": 45711,
-        "blob_sha1": "415956a5a5488ffda718701bff6e111a6339abeb",
+        "bytes": 46887,
+        "blob_sha1": "0d2be33cfbe236216b6a7c4f130a007292a81db4",
         "note": "13:53 МСК 20.12 — возврат 2 статей вне окна 80+80: «ОМОН, вертолёты…» и «Грызня окончена» в конец (82 карточки); rb-filter.js?v=10"
       }
     }
