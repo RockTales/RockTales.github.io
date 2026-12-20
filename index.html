@@ -205,7 +205,10 @@ function whenDate(i){
   return fdate(i.d);
 }
 
-const topList=[...DATA.items].sort((a,b)=>b.f-a.f).slice(0,4);
+/* П46 (v15.21, 20.12): блок «Самое читаемое» — скоринговый состав за автором; пересборка — в воскресном срезе */
+  const TOP4_HEX=['6a79b304ab63e974d6baa8f7','6aae2cea1d30087399d579e6','6aa827d99ca2d66b07ce9dd0','6b1d124be070563fc935f216'];
+  let topList=TOP4_HEX.map(hx=>DATA.items.find(i=>i.u.split('/').pop()===hx)).filter(Boolean);
+  if(topList.length<4) topList=topList.concat([...DATA.items].filter(i=>!topList.includes(i)).sort((a,b)=>b.f-a.f)).slice(0,4);
 const renderTop=()=>{
   document.getElementById('topgrid').innerHTML=topList.map((i,ix)=>
     `<article class="tcardL">
