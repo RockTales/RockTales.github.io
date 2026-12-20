@@ -143,6 +143,9 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .vsec h2 em{font-style:normal;color:var(--acc)}
 .vsec .sub{color:var(--dim);margin:4px 0 18px;font-size:15px}
 .vsec .allv{color:var(--acc2);font-weight:700;font-size:14px}
+.vgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.vgrid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.vgrid3{grid-template-columns:1fr}}
 .gplay{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(229,52,75,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 6px 26px rgba(229,52,75,.45);transition:transform .15s,background .15s}
 .gplayer{position:relative}
 .gpframe{position:relative;aspect-ratio:16/9;background:#0a080c}
@@ -168,6 +171,7 @@ header.site{background:linear-gradient(180deg,#0d5470 0%,#053c54 100%);border-bo
 /* видео-карточки в дизайне refL (вариант 3) */
 .vcardL{background:#cddce2;border:1px solid #7fa8bc;box-shadow:0 8px 18px rgba(0,20,35,.25);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
 .vcardL .cov{position:relative;display:block;overflow:hidden}
+.vcardL button.cov{border:0;padding:0;background:none;cursor:pointer;width:100%;font:inherit;text-align:left;color:inherit}
 .vcardL .cov img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
 .vcardL .cov:hover img{transform:scale(1.03)}
 .vcardL .vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(229,52,75,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 26px rgba(229,52,75,.45);pointer-events:none}
@@ -189,9 +193,7 @@ footer .soc:hover{color:#073043}
 header.site{border-bottom-color:#f5c518}
 .refL .dzgo,.tcardL .dzgo{opacity:0;transition:opacity .12s}
 .refL:hover .dzgo,.tcardL:hover .dzgo{opacity:1}
-@media[(hover:none){
-.refL .dzgo,.tcardL .dzgo{opacity:1}
-}
+@media(hover:none){.refL .dzgo,.tcardL .dzgo{opacity:1}}
 .card h3 a,.c h3 a{color:#1c2a33;text-decoration:none}
 .card h3 a:hover,.c h3 a:hover{color:var(--acc)}
 .refL .cov .cover,.tcardL .cwrapL .cover{margin:0;border-radius:0;height:100%;min-height:150px}
