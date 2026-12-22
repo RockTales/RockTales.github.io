@@ -219,5 +219,5 @@ header.site{border-bottom-color:#f5c518}
 .card h3 a:hover,.c h3 a:hover{color:var(--acc)}
 .refL .cov .cover,.tcardL .cwrapL .cover{margin:0;border-radius:0;height:100%;min-height:150px}
 
-/* v14 mobile (22.12): кнопка «наверх» на мобиле — 30px; блок в конце файла, чтобы перебить десктопные bottom/font-size/box-shadow */
-@media(max-width:600px){.to-top{width:30px;height:30px;font-size:14px;bottom:12px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
+/* v15 mobile (22.12): обе круглые кнопки на мобиле — 30px, стопкой (↓ над ↑); блок в конце файла, чтобы перебить десктопные bottom/font-size/box-shadow */
+@media(max-width:600px){.to-top{width:30px;height:30px;font-size:14px;bottom:12px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}.to-bottom{width:30px;height:30px;font-size:14px;bottom:48px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
