@@ -1,116 +1,113 @@
 {
-  "_what_is_this": "Конфиг деплоя сайта-витрины «Рок-Байки»: параметры деплоя и эталонная сверка. Обновляется при каждом обновлении данных.",
-  "site": {
-    "name": "Рок-Байки — сайт-витрина",
-    "repo": "RockTales/RockTales.github.io",
-    "branch": "main",
-    "hosting": "GitHub Pages — деплой выполняется автоматически при каждом пуше в main",
-    "domain": "https://rocktales.ru/",
-    "domain_legacy": "https://rocktales.github.io/ (301-редирект)",
-    "author_email": "musicfoods@yandex.ru",
-    "author_name": "Рок-Байки"
+ "_what_is_this": "Конфиг деплоя сайта-витрины «Рок-Байки»: параметры деплоя и эталонная сверка. Обновляется при каждом обновлении данных.",
+ "site": {
+  "name": "Рок-Байки — сайт-витрина",
+  "repo": "RockTales/RockTales.github.io",
+  "branch": "main",
+  "hosting": "GitHub Pages — деплой выполняется автоматически при каждом пуше в main",
+  "domain": "https://rocktales.ru/",
+  "domain_legacy": "https://rocktales.github.io/ (301-редирект)",
+  "author_email": "musicfoods@yandex.ru",
+  "author_name": "Рок-Байки"
+ },
+ "deploy_procedure": {
+  "who_pushes": "автор — через интерфейс GitHub; Алиса готовит файл и отдаёт карточкой с указанием пути",
+  "push_limit": "аргументы свыше ~31.5К символов молча обрезаются — большие файлы пушить частями",
+  "after_push_checks": [
+   "подождать ~60 секунд",
+   "скачать файл с CDN с ?cb= и сверить git blob SHA-1 с эталоном из baseline",
+   "при расхождении — перекат"
+  ],
+  "baseline_scope": "поле baseline фиксирует состояние на дату captured; при следующем обновлении данных обновлять baseline"
+ },
+ "baseline": {
+  "captured": "2026-12-22T22:05:00+03:00",
+  "source": "dzen_stat_2026-07-11_2026-12-22.xlsx (20:08 МСК, обработана вкаткой 22.12); 22:00 МСК 22.12 — вкатка 3 новых статей («Цоевый соус…», «Уходим в никуда!», «Между нами — Намин»), rb-filter.js v11",
+  "rb_stats": {
+   "count": 167,
+   "shows": 2600197,
+   "finishes": 267242,
+   "minutes": 275297,
+   "comments": 11046,
+   "until": "2026-12-22"
   },
-  "deploy_procedure": {
-    "who_pushes": "Алиса — через GitHub API (github-b2b) по указанию автора 20.12 «Загружай всё сама»; при возобновлении самозаливки автором — вернуть прежний режим",
-    "push_limit": "аргументы свыше ~31.5К символов молча обрезаются — большие файлы пушить частями",
-    "after_push_checks": [
-      "подождать ~60 секунд",
-      "скачать файл с CDN с ?cb= и сверить git blob SHA-1 с эталоном из baseline",
-      "при расхождении — перекат"
-    ],
-    "baseline_scope": "поле baseline фиксирует состояние на дату captured; при следующем обновлении данных обновлять baseline"
-  },
-  "baseline": {
-    "captured": "2026-12-20T21:34:00+03:00",
-    "source": "dzen_stat_2026-07-11_2026-12-19.xlsx (19.12 11:54 МСК, 314 880 б, обработана вечерней вкаткой 21:00 МСК)",
-    "rb_stats": {
-      "count": 164,
-      "shows": 2546020,
-      "finishes": 263270,
-      "minutes": 272617,
-      "comments": 10937,
-      "until": "2026-12-20"
-    },
-    "files": {
-      "index.html": {
-        "bytes": 38852,
-        "blob_sha1": "a253d32f932c9627900e13593a98f3171cbaece9"
-      },
-      "robots.txt": {
-        "bytes": 65,
-        "blob_sha1": "9d6c25bb4cef6c0de860e9b582ed95dd04190f17"
-      },
-      "sitemap.xml": {
-        "bytes": 400,
-        "blob_sha1": "ea87b4efc113be05259a56cbe267962098c7c4e3"
-      },
-      "updates.js": {
-        "bytes": 8693,
-        "blob_sha1": "779c437931917e4d2a50aaafabfad7bfd5cd6989"
-      },
-      "style.css": {
-        "bytes": 16668,
-        "blob_sha1": "db6ca78d40aca3cb62a86e2941052c0dca2d652b"
-      },
-      "rb-video.js": {
-        "bytes": 6213,
-        "blob_sha1": "1df1b6f5299fc2b5449101b79d14b3b85ee37815"
-      },
-      "rb-goal.js": {
-        "bytes": 1187,
-        "blob_sha1": "c16df3b8bdbb2d2c9471b5fd1aee3eab2f4e9f26"
-      },
-      "rb-filter.js": {
-        "bytes": 4057,
-        "blob_sha1": "26bdf23294d5cacce52d7c11e46ac738b46109a9",
-        "note": "13:53 МСК 20.12 — v10: позиции 80/81 (Metallica/Megadeth; эпоха 1990-е) для двух возвращённых карточек; копия = live v9 + 2 правки карт M2/E2"
-      },
-      "data_a.js": {
-        "bytes": 8862,
-        "blob_sha1": "451f4d5d015c3de6c819e69d64db22b8764debc7"
-      },
-      "data_b.js": {
-        "bytes": 8862,
-        "blob_sha1": "bde172a26e1f7a4de30f694079203e04b5cbce06"
-      },
-      "data_c.js": {
-        "bytes": 8862,
-        "blob_sha1": "4f12c5bb63cd43afb974be9442cfc9b59b8eff6d"
-      },
-      "data_d.js": {
-        "bytes": 8862,
-        "blob_sha1": "25bd179bd2f61a0ef81fba0382470798ae9830ae"
-      },
-      "data_e.js": {
-        "bytes": 8862,
-        "blob_sha1": "85e424fb5852b05a3f62e62e4ccfcb13a9bdceef"
-      },
-      "data_f.js": {
-        "bytes": 8862,
-        "blob_sha1": "7572b16c795b97def9ab0497ec185ee215f8856b"
-      },
-      "data_g.js": {
-        "bytes": 8862,
-        "blob_sha1": "48600941303e759cd9f2478135641f06a2b8b8d3"
-      },
-      "data_h.js": {
-        "bytes": 9746,
-        "blob_sha1": "7cfd8c839e524b826ceb651e738d92ae65865093"
-      },
-      "data_i.js": {
-        "bytes": 904,
-        "blob_sha1": "ceb6afcf470460ce2d0839a4c6873ee297416690"
-      },
-      "catalog.html": {
-        "bytes": 44961,
-        "blob_sha1": "3c15177fc805ebe99ea618d9126209d9a0be741e",
-        "note": "13:53 МСК 20.12 — rb-filter.js?v=10; каталог 80 карточек (не менялся)"
-      },
-      "catalog-2.html": {
-        "bytes": 46887,
-        "blob_sha1": "0d2be33cfbe236216b6a7c4f130a007292a81db4",
-        "note": "13:53 МСК 20.12 — возврат 2 статей вне окна 80+80: «ОМОН, вертолёты…» и «Грызня окончена» в конец (82 карточки); rb-filter.js?v=10"
-      }
-    }
+  "files": {
+   "index.html": {
+    "bytes": 41421,
+    "blob_sha1": "effc6517eeb31d8cd0e4e1aa9335633c809f83fa"
+   },
+   "robots.txt": {
+    "bytes": 65,
+    "blob_sha1": "50bb2ca8177ad9ecafabc2d45ae9e01b96523d3b"
+   },
+   "sitemap.xml": {
+    "bytes": 400,
+    "blob_sha1": "94a99999386b2a7882bc370c0c5e92ceaa71bcb9"
+   },
+   "updates.js": {
+    "bytes": 8837,
+    "blob_sha1": "1d6c815e26b56c869bda5340dcf5d07de976bda0"
+   },
+   "style.css": {
+    "bytes": 19630,
+    "blob_sha1": "5559def2cb9890a79f968bbd8c8ae0183d12af8b"
+   },
+   "rb-video.js": {
+    "bytes": 6589,
+    "blob_sha1": "3cf0cc4a31d5f6544a5c04a33ee0bf094e743fe0"
+   },
+   "rb-goal.js": {
+    "bytes": 1187,
+    "blob_sha1": "e341172c5d9a809c330ddd7a5d04717b8bb1c570"
+   },
+   "rb-filter.js": {
+    "bytes": 4088,
+    "blob_sha1": "c37ffb76439693a009775cc608fd34f27484bdb5"
+   },
+   "data_a.js": {
+    "bytes": 8862,
+    "blob_sha1": "435d5ba1cd8d5632c5d9de0119269c8485eac01c"
+   },
+   "data_b.js": {
+    "bytes": 8862,
+    "blob_sha1": "718a47f879fd0819c5fb710dd1220a91c52114a9"
+   },
+   "data_c.js": {
+    "bytes": 8862,
+    "blob_sha1": "1f09a181435a7f379bde384c84ec8e5571ed1ec9"
+   },
+   "data_d.js": {
+    "bytes": 8862,
+    "blob_sha1": "d0681117fdd810d29d78f9c17b294243f521076e"
+   },
+   "data_e.js": {
+    "bytes": 8862,
+    "blob_sha1": "6d186338516557422dddf860b0b7fad28a93ee4c"
+   },
+   "data_f.js": {
+    "bytes": 8862,
+    "blob_sha1": "3f377e69e9ff1ec84b57c5daf16838541782825d"
+   },
+   "data_g.js": {
+    "bytes": 8862,
+    "blob_sha1": "76a7e440b057ef53ce0d0c43170da1864aecb65d"
+   },
+   "data_h.js": {
+    "bytes": 10358,
+    "blob_sha1": "2b9efa5806a77d63b6f97f6a0ffd0ac7fbe07009"
+   },
+   "data_i.js": {
+    "bytes": 20,
+    "blob_sha1": "f90cd7d00e7b777da202643992d1ea1ec5593eb8"
+   },
+   "catalog.html": {
+    "bytes": 44904,
+    "blob_sha1": "537cfeeb9c6c4182df52ec533afcaf787bf27059"
+   },
+   "catalog-2.html": {
+    "bytes": 48599,
+    "blob_sha1": "9b59380055af04fc5e981bdeb2f57eb575aecd02"
+   }
   }
+ }
 }
