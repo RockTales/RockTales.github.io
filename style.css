@@ -64,6 +64,9 @@ footer p{max-width:820px}
 .btn.ghost:hover{border-color:var(--acc);filter:none}
 
 @media(max-width:600px){h1.brand{font-size:32px}.totals b{font-size:20px}.topgrid{grid-template-columns:1fr 1fr}}
+/* v10 mobile fixes (22.12): перенос статистики в карточках «Самое читаемое» + однострочный заголовок видеотеки */
+@media(max-width:600px){.vsec h2{font-size:17px;letter-spacing:.4px}.tcardL .tmetaL{flex-wrap:wrap;gap:4px 10px;font-size:12.5px}}
+@media(max-width:340px){.vsec h2{font-size:15px}}
 @media(max-width:1000px){.topgrid{grid-template-columns:1fr 1fr}}
 
 .card .sdate, .c .sdate, .card .s, .c .s{margin-top:auto;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:10px}
