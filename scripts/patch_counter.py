@@ -1,34 +1,42 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""patch_counter.py — счётчик кликов по ссылкам Дзен для витрины RockTales.
-
-Заменяет ссылки на статьи канала по слаг-карте (slug_map.json).
-Обновлено 24.12.2026: канал переехал на дзен-слаг rocktales,
-DZEN_ID теперь 'dzen.ru/media/rocktales' (было 'dzen.ru/media/id/<hex>').
-"""
-import json
-import os
 import re
 
+COUNTER_ID = "mc.yandex.ru/metrika/tag.js?id=115174681"
 DZEN_ID = "dzen.ru/media/rocktales"
-HERE = os.path.dirname(os.path.abspath(__file__))
-MAP = os.path.join(HERE, "slug_map.json")
 
-with open(MAP, encoding="utf-8") as f:
-    SLUGS = json.load(f)
+HANDLER = (
+    "<script>\n"
+    "(function(){var GOAL='dzen_click';document.addEventListener('click',"
+    "function(e){var el=e.target;while(el&&el.tagName!=='A'){el=el.parentNode;}"
+    "if(el&&el.tagName==='A'){var h=el.getAttribute('href')||'';"
+    "if(h.indexOf('" + DZEN_ID + "')>-1&&typeof ym==='function'){"
+    "try{ym(115174681,'reachGoal',GOAL);}catch(err){}}}},true);})();\n"
+    "</script>\n"
+)
 
-def patch(text: str) -> str:
-    return re.sub(
-        r"https://" + re.escape(DZEN_ID) + r"/([a-z0-9_-]+)",
-        lambda m: "https://" + DZEN_ID + "/" + SLUGS.get(m.group(1), m.group(1)),
-        text,
-    )
 
-if __name__ == "__main__":
-    import sys
-    target = sys.argv[1] if len(sys.argv) > 1 else "index.html"
-    with open(target, encoding="utf-8") as f:
-        txt = f.read()
-    with open(target, "w", encoding="utf-8") as f:
-        f.write(patch(txt))
-    print("patched", target)
+def patch(fname, index_src):
+    src = open(fname, encoding="utf-8").read()
+    out = src
+    changed = False
+    if COUNTER_ID not in out:
+        m = re.search(r"<!-- Yandex\.Metrika counter -->.*?<!-- /Yandex\.Metrika counter -->", index_src, re.S)
+        assert m, "metrika block not found in index.html"
+        block = m.group(0)
+        assert out.count("</head>") == 1, "unexpected </head> count in " + fname
+        out = out.replace("</head>", block + "\n</head>")
+        changed = True
+    if "dzen_click" not in out:
+        assert out.count("</body>") == 1, "unexpected </body> count in " + fname
+        out = out.replace("</body>", HANDLER + "</body>")
+        changed = True
+    if changed:
+        open(fname, "w", encoding="utf-8").write(out)
+        print("patched:", fname, "new size:", len(out))
+    else:
+        print("already patched:", fname)
+
+
+index_src = open("index.html", encoding="utf-8").read()
+for f in ["index.html", "catalog.html", "catalog-2.html"]:
+    patch(f, index_src)
+print("done")
