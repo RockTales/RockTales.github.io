@@ -1,3 +1,4 @@
+
 /* ============================================================
    rb-video.js (v7) — блок «Топ видеотеки: видео и статья» на главной
    Сайт «Рок-Байки» (rocktales.github.io)
@@ -24,17 +25,17 @@
   var V=[
    {t:'KORROZIA METALLA',r:'Концерт на Шаболовке — Программа А (1993) Live HD',v:5755,l:31,
     a:'Как «Коррозия Металла» устроила ад в прямом эфире госканала: Самый дикий скандал в истории нашего ТВ',
-    u:'https://dzen.ru/media/id/61955156a9900a5adfec34bc/6a7758d72b1b772b7a2f410d',
+    u:'https://dzen.ru/media/rocktales/kak-korroziia-metalla-ustroila-ad-v-priamom-efire-goskanala-samyi-dikii-skandal-v-istorii-nashego-tv-6a7758d72b1b772b7a2f410d',
     img:'https://sun9-54.vkuserphoto.ru/impg/KZ07cN-UOhfwDmwAgc8UbCkXq9ChDlx_OrOEsA/I2f-2JLWZ9c.jpg?size=800x450&quality=95&keep_aspect_ratio=1&background=000000&sign=8d27912d988918d3db0ebd9d70a6ed23&type=video_thumb',
     oid:'-208196893',vid:'456239278',h:'2b19b0c216158aae'},
    {t:'METALLICA',r:'Live in Moscow (1991) · Тушино',v:4319,l:44,
     a:'ОМОН, вертолёты и ревущая толпа: как Metallica играла в СССР',
-    u:'https://dzen.ru/media/id/61955156a9900a5adfec34bc/6a51e16e60be554a34ec9c73',
+    u:'https://dzen.ru/media/rocktales/omon-vertolety-i-revuscaia-tolpa-kak-metallica-igrala-v-sssr-6a51e16e60be554a34ec9c73',
     img:'https://sun9-45.vkuserphoto.ru/impg/F4S12Ehe4DGciXNt83neWNS1-Zo4rZtkEIoGVQ/wK5pwy5ZGxE.jpg?size=1280x720&quality=95&sign=900575cfc29ead2eb9d2fc266e875655&type=video_thumb',
     oid:'-208196893',vid:'456239059',h:'90e43d78d766c09c'},
    {t:'SEPULTURA',r:'Under Siege (Live in Barcelona 1991)',v:3468,l:76,
     a:'Дикий драйв 1991-го: как Sepultura взорвала зал в Барселоне',
-    u:'https://dzen.ru/media/id/61955156a9900a5adfec34bc/6a51e53121064f139a8ce744',
+    u:'https://dzen.ru/media/rocktales/dikii-draiv-1991go-kak-sepultura-vzorvala-zal-v-barselone-6a51e53121064f139a8ce744',
     img:'https://sun9-7.vkuserphoto.ru/impg/-BchVejBqLx9LVPNHq0tzgBJSn8Yrhx86SgB-w/gVKQsFwFbv4.jpg?size=1280x720&quality=95&sign=8f70fe7483bce98e4e5a90afe8e43fe5&type=video_thumb',
     oid:'-208196893',vid:'456239047',h:'07b193a6f8ce57a8'}
   ];
