@@ -83,7 +83,7 @@ section.top{position:relative}
 /* кнопка «наверх» на мобиле — см. v14 в конце файла */
 .cta{flex-direction:column;align-items:stretch}
 .cta .btn{text-align:center}
-.stat-note,.ticker-track span{color:#cfe3ee}
+.stat-note,.ticker-track a{color:#cfe3ee}
 .vcardL .when a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 
@@ -102,7 +102,8 @@ section.top{position:relative}
 
 .ticker{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-top:16px}
 .ticker-track{display:flex;width:max-content;animation:tkmove 45s linear infinite}
-.ticker-track span{white-space:nowrap;padding:9px 16px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.ticker-track a{white-space:nowrap;padding:9px 16px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .12s}
+.ticker-track a:hover{color:var(--txt)}
 .ticker-track i{font-style:normal;color:var(--acc);padding:0 12px}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -145,7 +146,7 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .refL h3 a{color:#1c1a1f}
 .refL h3 a:hover{color:var(--acc);text-decoration:none}
 .refL p.d{color:#4a4550;font-size:14px;line-height:1.5}
-.refL .when{margin-top:auto;padding-top:10px;border-top:1px solid #7fa8bc;color:#22434f;font-size:13.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.refL .when{margin-top:auto;padding-top:10px;border-top:1px solid #7fa8bc;color:#22434f;font-size:11px;display:flex;gap:6px;align-items:baseline;flex-wrap:nowrap;white-space:nowrap}
 .refL .badge{position:absolute;top:10px;right:10px;z-index:3}
 .tcardL{background:#cddce2;border:1px solid #7fa8bc;box-shadow:0 8px 18px rgba(0,20,35,.25);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#1c1a1f;transition:transform .12s,box-shadow .12s}
 .tcardL:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.38)}
@@ -156,7 +157,7 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .tcardL h3{font-family:'Oswald',sans-serif;margin:0;padding:12px 14px 4px;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:.2px}
 .tcardL h3 a{color:#1c1a1f}
 .tcardL h3 a:hover{color:var(--acc);text-decoration:none}
-.tcardL .tmetaL{margin-top:auto;display:flex;gap:10px;color:#22434f;font-size:13.5px;border-top:1px solid #7fa8bc;margin-left:14px;margin-right:14px;margin-bottom:12px;padding-top:9px}
+.tcardL .tmetaL{margin-top:auto;display:flex;gap:5px;color:#22434f;font-size:10px;white-space:nowrap;border-top:1px solid #7fa8bc;margin-left:14px;margin-right:14px;margin-bottom:12px;padding-top:9px}
 .tcardL .tmetaL b{color:#1c1a1f;font-weight:700}
 .tcardL .cmtL{margin-left:auto}
 .vsec{margin:34px 0 6px}
@@ -212,9 +213,7 @@ footer .soc:hover{color:#073043}
 .dzgo{margin-left:auto;color:#073043;font-weight:700;font-size:13.5px;white-space:nowrap}
 .dzgo:hover{color:var(--acc)}
 header.site{border-bottom-color:#f5c518}
-.refL .dzgo,.tcardL .dzgo{opacity:0;transition:opacity .12s}
-.refL:hover .dzgo,.tcardL:hover .dzgo{opacity:1}
-@media(hover:none){.refL .dzgo,.tcardL .dzgo{opacity:1}}
+/* v18 (26.12): «в Дзен» в карточках виден всегда, без наведения */
 .card h3 a,.c h3 a{color:#1c2a33;text-decoration:none}
 .card h3 a:hover,.c h3 a:hover{color:var(--acc)}
 .refL .cov .cover,.tcardL .cwrapL .cover{margin:0;border-radius:0;height:100%;min-height:150px}
@@ -223,11 +222,18 @@ header.site{border-bottom-color:#f5c518}
 @media(max-width:600px){.to-top{width:30px;height:30px;font-size:14px;bottom:12px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}.to-bottom{width:30px;height:30px;font-size:14px;bottom:48px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
 
 /* v17 mobile (22.12): лента «Самое читаемое» — тизер заполняет карточку, последние строки выровнены по мета-строке */
-.tcardL p.d{display:none}
+.tcardL p.d{display:block;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:12.5px;line-height:1.45}
 @media(max-width:600px){
   .tcardL p.d{display:block;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:12.5px;line-height:1.45}
   .tcardL h3{font-size:13.5px;padding:10px 14px 4px}
-  .tcardL .tmetaL{font-size:11px;gap:6px;flex-wrap:nowrap;overflow:hidden;padding-top:10px}
+  .tcardL .tmetaL{font-size:10px;gap:5px;flex-wrap:nowrap;overflow:hidden;padding-top:10px}
   .tcardL .tmetaL span,.tcardL .tmetaL .dzgo{white-space:nowrap}
 }
-@media(max-width:340px){.tcardL .tmetaL{font-size:10.5px;gap:5px}}
+@media(max-width:340px){.tcardL .tmetaL{font-size:9.5px;gap:4px}}
+
+/* v18 (26.12): тикер кликабелен только на десктопе (на тач-устройствах зона тапа мала); обложки в карточках каталогов */
+@media(hover:none){.ticker-track a{pointer-events:none}}
+.c{overflow:hidden}
+.cph{margin:-18px -18px 10px;overflow:hidden}
+.cph img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
+.c:hover .cph img{transform:scale(1.03)}
