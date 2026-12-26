@@ -6,7 +6,7 @@
 <title>Каталог статей — часть 1 — Рок-Байки</title>
 <meta name="description" content="Все статьи канала Рок-Байки: байки советского, русского и зарубежного рока — конфликты, запреты, предательства и триумфы. Часть 1.">
 <link rel="canonical" href="https://rocktales.ru/catalog.html">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=18">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -102,9 +102,32 @@
 
 
 
-
 </div>
+<script>
+/* v18 (26.12): обложки в карточках каталогов — loader covers/<hex>.txt, кэш localStorage (улучшение №4) */
+(function(){
+ function ins(c,url){if(c.querySelector('.cph'))return;var d=document.createElement('div');d.className='cph';var img=document.createElement('img');img.src=url;img.alt='Обложка статьи';img.decoding='async';img.loading='lazy';d.appendChild(img);c.insertBefore(d,c.firstChild);}
+ try{
+  var cache={};try{cache=JSON.parse(localStorage.getItem('rbcov')||'{}')||{}}catch(e){}
+  var need=[];
+  document.querySelectorAll('.c').forEach(function(c){
+   var a=c.querySelector('h3 a');if(!a)return;
+   var m=(a.getAttribute('href')||'').match(/([0-9a-f]{24})$/);if(!m)return;
+   var hx=m[1],url=cache[hx];
+   if(url){ins(c,url);return;}
+   need.push([c,hx]);
+  });
+  var changed=false;
+  Promise.all(need.map(function(p){
+   return fetch('covers/'+p[1]+'.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).then(function(txt){
+    if(!txt)return;var url=txt.trim();if(!url)return;
+    cache[p[1]]=url;changed=true;ins(p[0],url);
+   }).catch(function(){});
+  })).then(function(){if(changed){try{localStorage.setItem('rbcov',JSON.stringify(cache))}catch(e){}}});
+ }catch(e){}
+})();
+</script>
 <script src=rb-goal.js defer></script>
-<script src=rb-filter.js?v=13 defer></script>
+<script src=rb-filter.js?v=14 defer></script>
 </body>
 </html>
