@@ -6,7 +6,7 @@
 <title>Каталог статей — часть 2 — Рок-Байки</title>
 <meta name="description" content="Все статьи канала Рок-Байки: байки советского, русского и зарубежного рока — конфликты, запреты, предательства и триумфы. Часть 2.">
 <link rel="canonical" href="https://rocktales.ru/catalog-2.html">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=18">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -109,7 +109,31 @@
 <div class=c><h3><a href=https://dzen.ru/media/rocktales/omon-vertolety-i-revuscaia-tolpa-kak-metallica-igrala-v-sssr-6a51e16e60be554a34ec9c73 target=_blank>ОМОН, вертолёты и ревущая толпа: как Metallica играла в СССР</a></h3><span class=s>11.07.2026</span><p class=d>Тушино, 28.09.1991: Metallica впервые в СССР — сотни тысяч зрителей, ОМОН и военные, вертолёты над ревущей толпой фанатов.</p></div>
 <div class=c><h3><a href=https://dzen.ru/media/rocktales/gryznia-okonchena-kak-mastein-pomirilsia-s-metallica-spustia-desiat-let--6a51de926cb35921b18ef69f target=_blank>«Грызня окончена»: как Мастейн помирился с Metallica спустя десять лет 🤘</a></h3><span class=s>11.07.2026</span><p class=d>Уволенный из Metallica в 1983-м, Мастейн десять лет не разговаривал с Хэтфилдом и Ульрихом. Как окончилась их знаменитая грызня.</p></div>
 </div>
+<script>
+/* v18 (26.12): обложки в карточках каталогов — loader covers/<hex>.txt, кэш localStorage (улучшение №4) */
+(function(){
+ function ins(c,url){if(c.querySelector('.cph'))return;var d=document.createElement('div');d.className='cph';var img=document.createElement('img');img.src=url;img.alt='Обложка статьи';img.decoding='async';img.loading='lazy';d.appendChild(img);c.insertBefore(d,c.firstChild);}
+ try{
+  var cache={};try{cache=JSON.parse(localStorage.getItem('rbcov')||'{}')||{}}catch(e){}
+  var need=[];
+  document.querySelectorAll('.c').forEach(function(c){
+   var a=c.querySelector('h3 a');if(!a)return;
+   var m=(a.getAttribute('href')||'').match(/([0-9a-f]{24})$/);if(!m)return;
+   var hx=m[1],url=cache[hx];
+   if(url){ins(c,url);return;}
+   need.push([c,hx]);
+  });
+  var changed=false;
+  Promise.all(need.map(function(p){
+   return fetch('covers/'+p[1]+'.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).then(function(txt){
+    if(!txt)return;var url=txt.trim();if(!url)return;
+    cache[p[1]]=url;changed=true;ins(p[0],url);
+   }).catch(function(){});
+  })).then(function(){if(changed){try{localStorage.setItem('rbcov',JSON.stringify(cache))}catch(e){}}});
+ }catch(e){}
+})();
+</script>
 <script src=rb-goal.js defer></script>
-<script src=rb-filter.js?v=13 defer></script>
+<script src=rb-filter.js?v=14 defer></script>
 </body>
 </html>
