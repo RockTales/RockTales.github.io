@@ -154,7 +154,7 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .tcardL .cwrapL img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
 .tcardL:hover .cwrapL img{transform:scale(1.03)}
 .tcardL .rankL{position:absolute;top:10px;left:10px;z-index:3;background:rgba(19,16,22,.85);color:var(--acc2);font-weight:900;font-size:12.5px;padding:4px 9px;border-radius:8px;letter-spacing:1px}
-.tcardL h3{font-family:'Oswald',sans-serif;margin:0;padding:12px 14px 4px;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:.2px}
+.tcardL h3{font-family:'Oswald',sans-serif;margin:0;padding:12px 14px 4px;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:.2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tcardL h3 a{color:#1c1a1f}
 .tcardL h3 a:hover{color:var(--acc);text-decoration:none}
 .tcardL .tmetaL{margin-top:auto;display:flex;gap:5px;color:#22434f;font-size:10px;white-space:nowrap;border-top:1px solid #7fa8bc;margin-left:14px;margin-right:14px;margin-bottom:12px;padding-top:9px}
@@ -210,8 +210,8 @@ header.site{background:linear-gradient(180deg,#0d5470 0%,#053c54 100%);border-bo
 /* === Правки по фидбеку 20.12: футер-кнопки, мета, CTA === */
 footer .soc{background:#cddce2;border-color:#7fa8bc;color:#073043}
 footer .soc:hover{color:#073043}
-.dzgo{margin-left:auto;color:#073043;font-weight:700;font-size:13.5px;white-space:nowrap}
-.dzgo:hover{color:var(--acc)}
+.dzgo{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;opacity:.92}
+.dzgo:hover{opacity:1}
 header.site{border-bottom-color:#f5c518}
 /* v18 (26.12): «в Дзен» в карточках виден всегда, без наведения */
 .card h3 a,.c h3 a{color:#1c2a33;text-decoration:none}
@@ -222,9 +222,9 @@ header.site{border-bottom-color:#f5c518}
 @media(max-width:600px){.to-top{width:30px;height:30px;font-size:14px;bottom:12px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}.to-bottom{width:30px;height:30px;font-size:14px;bottom:48px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
 
 /* v17 mobile (22.12): лента «Самое читаемое» — тизер заполняет карточку, последние строки выровнены по мета-строке */
-.tcardL p.d{display:block;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:12.5px;line-height:1.45}
+.tcardL p.d{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:12.5px;line-height:1.45}
 @media(max-width:600px){
-  .tcardL p.d{display:block;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:12.5px;line-height:1.45}
+  .tcardL p.d{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:12.5px;line-height:1.45}
   .tcardL h3{font-size:13.5px;padding:10px 14px 4px}
   .tcardL .tmetaL{font-size:10px;gap:5px;flex-wrap:nowrap;overflow:hidden;padding-top:10px}
   .tcardL .tmetaL span,.tcardL .tmetaL .dzgo{white-space:nowrap}
