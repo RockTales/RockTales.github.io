@@ -73,7 +73,7 @@ footer p{max-width:820px}
 
 /* v13 mobile UX (22.12): топ «Самое читаемое» — горизонтальная лента со свайпом и стрелками; CTA в колонку; кнопки скролла компактнее; контраст служебных строк; заголовки разделов; анонсы видео в одну строку */
 section.top{position:relative}
-/* v21 (26.12): стрелки топ-ленты по бокам карточек (по центру высоты), прокрутка ровно на одну карточку; топ-карточки: заголовок 18px, описание 14px до 8 строк */
+/* v21 (26.12): стрелки топ-ленты по бокам карточек (по центру высоты), прокрутка ровно на одну карточку; v22 (26.12): топ-карточки — заголовок 18px, описание 14px до 10 строк, автосжатие описаний отключено (шрифт не уменьшается) */
 .topwrap{position:relative}
 .topnav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:4;padding:0 6px}
 .topnav .tnav{pointer-events:auto}
@@ -232,7 +232,7 @@ header.site{border-bottom-color:#f5c518}
 @media(max-width:600px){.to-top{width:30px;height:30px;font-size:14px;bottom:12px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}.to-bottom{width:30px;height:30px;font-size:14px;bottom:48px;right:10px;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
 
 /* v17 mobile (22.12): лента «Самое читаемое» — тизер заполняет карточку, последние строки выровнены по мета-строке */
-.tcardL p.d{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:14px;line-height:1.42}
+.tcardL p.d{display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:14px;line-height:1.42}
 @media(max-width:600px){
   .tcardL p.d{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;flex:1 1 auto;overflow:hidden;margin:0 14px 0;color:#4a4550;font-size:13px;line-height:1.42}
   .tcardL h3{font-size:15.5px;padding:10px 14px 4px}
