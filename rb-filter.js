@@ -15,9 +15,12 @@ if(fa&&cs.length){
  var fe=document.getElementById('fe');
  for(var k in A){var o=document.createElement('option');o.value=k;o.textContent=N[k];fa.appendChild(o)}
  for(var k in B){var o=document.createElement('option');o.value=k;o.textContent=Y[k];fe.appendChild(o)}
+ /* v14 (26.12): поддержка catalog.html?artist=<имя рубрики> — предвыбор фильтра */
+ try{var Q=new URLSearchParams(location.search).get('artist');if(Q){var qi=N.indexOf(Q);if(qi>=0)fa.value=String(qi);}}catch(e){}
  fa.onchange=fe.onchange=function(){var a=fa.value,e=fe.value;
   for(var i=0;i<cs.length;i++){var c=cs[i],g=M[i],h=E[i];
    c.style.display=((a&&g!==a)||(e&&h!==e))?'none':''}};
+ if(fa.value!=='')fa.onchange();
 }
 var L={"@context":"https://schema.org","@type":"ItemList","itemListElement":[]};
 for(var i=0;i<cs.length;i++){var q=cs[i].querySelector('h3 a');
