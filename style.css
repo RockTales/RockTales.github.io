@@ -1,4 +1,12 @@
-:root{
+<html><head><meta name=\"&quot;color-scheme\"" content="\"light" dark\"="">
+    <style>
+        pre {
+          content-visibility: auto;
+          line-height: 1.2em;
+          margin: 0;
+        }
+    </style>
+    </head><body><pre style="width: 536ch; contain-intrinsic-height: 321.6em; content-visibility: visible">:root{
   --bg:#131016; --bg2:#1b1620; --card:#221b28; --line:#3a2f42;
   --txt:#efe8e6; --dim:#a89aa8; --acc:#e5344b; --acc2:#f5c518; --link:#ff7a8a;
 }
@@ -84,7 +92,7 @@ section.top{position:relative}
 .tnav{width:36px;height:36px;border-radius:50%;background:rgba(7,49,67,.85);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:13px;cursor:pointer;transition:border-color .12s;box-shadow:0 2px 8px rgba(0,20,35,.35)}
 .tnav:hover{border-color:#f5c518}
 @media(max-width:600px){
-.topnav{display:flex}
+.topnav{display:flex;align-items:flex-start;padding-top:calc(24.4% - 18px)}
 .topgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .topgrid::-webkit-scrollbar{display:none}
 .topgrid .tcardL{flex:0 0 78%;scroll-snap-align:start}
@@ -266,3 +274,4 @@ header.site{border-bottom-color:#f5c518}
 @media(max-width:1024px){.tagline{font-size:15px}}
 @media(max-width:880px){.tagline{font-size:13.5px}}
 @media(max-width:860px){.hrow{flex-wrap:wrap}.hrow .totals{order:3;flex:1 1 100%;white-space:normal;flex-wrap:wrap;overflow:visible}}
+</pre></body></html>
