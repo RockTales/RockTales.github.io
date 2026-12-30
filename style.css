@@ -158,7 +158,6 @@ footer .soc:hover{border-color:var(--acc);color:#fff;text-decoration:none}
 .btn{display:inline-block;background:#f5c518;color:#231a15;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid #f5c518;transition:filter .12s}
 .to-top{position:fixed;right:18px;bottom:74px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .to-bottom{position:fixed;right:18px;bottom:18px;z-index:50;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border-radius:50%;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
-.to-bottom:hover{filter:brightness(1.12);text-decoration:none}
 .refL{background:#cddce2;border:1px solid #7fa8bc;box-shadow:0 8px 18px rgba(0,20,35,.25);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:#1c1a1f;transition:transform .12s,box-shadow .12s}
 .refL:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .refL .cov{display:block;overflow:hidden;position:relative}
@@ -275,11 +274,11 @@ header.site{border-bottom-color:#f5c518}
 @media(max-width:1024px){.tagline{font-size:15px}}
 @media(max-width:880px){.tagline{font-size:13.5px}}
 @media(max-width:860px){.hrow{flex-wrap:wrap}.hrow .totals{order:3;flex:1 1 100%;white-space:normal;flex-wrap:wrap;overflow:visible}}
+
 /* v19 mobile (30.12): крупные карточки ленты «Самое читаемое» — заголовок 18px ровно в 2 строки (автосжатие fitLines отключено в index.html), описание 14.5px в 4 строки, ссылки без подчёркивания; по утверждению автора 30.12 */
 @media(max-width:600px){
   .tcardL h3{font-size:18px;padding:10px 14px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .tcardL h3 a,.tcardL p.d a{text-decoration:none}
   .tcardL p.d{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.45}
   .tcardL .tmetaL{font-size:13px}
-}
-</pre></body></html>
+}</pre></body></html>
