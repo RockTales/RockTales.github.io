@@ -1,1 +1,30 @@
-const rbFilterArtists={"36.5+"=[],"А-Студио"=[],"Acid Drinkers":[16,17],"Airborne":[3,4,5],"Albatross":[7,8],"Amatory":[6,7,8],"Anthrax":[12,13,14],"Bad Faith":[2,3],"Blackmore's Night":[9,10,11],"Blackmore's Night 2":[9,10,11],"Blackmore's Night 3":[9,10,11],"Blockbuster":[13,14,15],"Bombay Hardcore":[0,1,2],"Bon Jovi 2":[6,7,8],"Bratz":[12,13,14],"Bucks Fizz":[10,11,12],"Cause":[5,6,7],"Come and Go":[7,8,9],"Cranked Up":[9,10,11],"Deadshot":[4,5,6],"Deep Purple 3":[8,9,10],"Deep Purple 4":[8,9,10],"Deep Purple 5":[8,9,10],"Deep Purple 6":[8,9,10],"Distorted Society":[14,15,16],"Dogs of Trust":[1,2],"Dragonway":[0,1],"Dutch Ovens":[4,5],"Ecliptic Orbit":[9,10,11],"Elton John 2":[6,7,8],"Every Other Sunday":[8,9,10],"Glen Campbell 2":[6,7,8],"Gorky Park 2":[3,4,5],"Grifter":[1,2,3],"Guy":[0,1,2],"Hare Krishna":[5,6,7],"Hawkwind":[3,4],"Hearts":[2,3,4],"Hellbent":[6,7,8],"Hi-Fi":[10,11,12],"Howlin' Wolf":[2,3],"Jackie":[8,9],"Kino":[4,5,6],"Letu Morue":[11,12,13],"Little Smoky":[7,8,9],"Ludacris":[0,1,2],"Megadeth 2":[3,4,5],"Megadeth 3":[3,4,5],"Megadeth 4":[3,4,5],"Metallica 2":[4,5,6],"Metallica 3":[4,5,6],"Metallica 4":[4,5,6],"Metallica 5":[4,5,6],"Metallica 6":[4,5,6],"Metallica 7":[4,5,6],"Mindless Faith":[11,12,13],"Mirage":[9,10,11],"Mix Tape":[8,9,10],"Mongol Shuudan":[6,7,8],"Mumiy Troll 2":[3,4,5],"Nocturne":[5,6,7],"Ofra Haza":[1,2,3],"Ono No Komachi":[2,3,4],"Pantera 2":[1,2,3],"Pantera 3":[1,2,3],"Pompeii":[8,9,10],"Quiet Riot 2":[2,3,4],"Rockers":[3,4,5],"Roots":[1,2,3],"Scorpions 2":[5,6,7],"Scorpions 3":[5,6,7],"Sequoia":[0,1,2],"Shy":[4,5,6],"Siberia":[7,8,9],"Sign":[3,4,5],"Silver":[9,10,11],"Skunk":[6,7,8],"Smokie 2":[6,7,8],"Snoop Dogg 2":[0,1,2],"Someone":[4,5,6],"Sonique":[9,10,11],"Spoon":[2,3,4],"Stas Mikhailov 2":[6,7,8],"Stas Namin 2":[6,7,8],"Staryi Dom":[10,11,12],"Suffocation":[4,5,6],"Supa Fly":[7,8,9],"The Bristols":[6,7,8],"The Darlings":[5,6,7],"The Fifth":[9,10,11],"The Fog":[4,5,6],"The Hollies 2":[3,4,5],"The Plague":[8,9,10],"The Toy Dolls":[2,3,4],"The Twilight Zone":[6,7,8],"The Velvets":[3,4,5],"Third Nation":[7,8,9],"Tomi":[0,1,2],"Toy Dolls 2":[2,3,4],"Utopia":[1,2,3],"Vera":[8,9],"Villa":[6,7,8],"Way of the Gun":[4,5,6],"White Lion 2":[6,7,8],"Winnebago Deal":[10,11,12],"Yes 2":[6,7,8],"Yuri Antonov 2":[6,7,8]};
+(function(){
+var P=location.pathname.indexOf('catalog-2')>-1?80:0;
+var N=["Агата Кристи", "Ария", "Алиса", "Сектор Газа", "Песняры", "Metallica", "Gorky Park", "Гражданская оборона", "Кино", "Джимми Пейдж", "Чёрный Кофе", "КиШ", "ДДТ", "Марк Нопфлер", "Круиз", "Юрий Антонов", "Эрик Клэптон", "SHAH", "Sepultura", "Slayer", "Кузьмин", "Валерий Кипелов", "Megadeth", "БАУ", "Sodom", "Kreator", "Queen", "Земляне", "Guns N’ Roses", "Товарищи", "Сантана", "Motörhead", "Поющие гитары", "Оззи Озборн", "Гробовая Доска", "Рондо", "Эпидемия", "Виктор Зинчук", "Анатолий Крупнов", "Легион", "Артур Беркут", "Э.С.Т.", "Коррозия Металла", "Scorpions", "Август", "Автограф", "Маркиза", "Фредгитарист", "Чёрный Обелиск", "Мастер", "Bon Jovi", "Black Sabbath", "Deep Purple", "Надежда Кадышева", "SHAMAN", "Фронт", "КняZz"];
+
+var M1={0:3,1:14,3:27,4:5,5:31,7:2,10:8,11:0,12:8,13:49,14:6,15:2,16:2,17:19,18:56,19:0,20:1,21:1,22:2,23:3,25:4,26:3,27:5,28:6,29:7,30:8,31:9,33:8,34:1,35:10,36:11,37:1,38:12,39:3,42:8,43:1,44:4,45:13,46:14,47:1,48:1,49:15,50:1,51:16,52:1,53:17,54:1,56:18,57:18,58:20,59:19,60:18,61:21,62:22,63:23,64:1,65:24,66:25,67:5,68:2,69:26,70:2,71:22,72:5,73:5,74:5,75:10,76:28,77:6,78:27,79:5};
+var E1={5:8,6:7,8:8,10:8,11:1,12:8,13:8,14:8,15:8,16:8,17:2,18:2,19:2,20:9,21:8,22:0,23:9,25:9,26:0,27:9,28:9,29:8,30:8,31:8,33:8,34:8,35:9,36:0,37:0,38:9,39:9,42:8,43:8,44:7,45:7,46:8,47:8,48:8,49:7,50:9,51:8,52:9,53:8,54:0,56:8,57:9,58:8,59:9,60:9,61:8,62:2,63:1,64:2,65:8,66:8,67:8,68:9,69:7,70:8,71:8,72:8,73:8,74:7,75:8,76:8,77:9,78:8,79:8};
+var M2={0:5,1:6,2:37,3:8,4:29,5:30,6:31,7:32,8:33,9:7,10:1,11:34,12:35,14:10,15:1,17:36,18:5,19:31,20:47,21:38,22:23,23:39,24:1,25:5,26:18,27:41,28:42,29:1,30:55,31:43,32:44,33:45,34:14,35:46,36:28,37:3,38:47,39:30,40:33,41:51,42:33,43:49,44:42,45:21,46:8,47:49,48:1,49:14,50:42,51:42,52:2,53:1,54:18,55:25,56:8,57:42,58:21,59:10,62:42,63:5,65:52,66:38,67:8,68:1,69:11,70:5,71:48,72:49,73:5,74:5,75:8,76:53,78:3,79:54,80:21,81:1,82:19,83:18,84:5,85:1,86:5,87:5,88:5,89:5,90:5,91:5,92:5,93:5,94:5,95:5,96:18,97:5,98:22},E2={0:8,1:9,2:9,3:8,4:8,5:9,6:8,7:6,8:8,9:8,10:8,11:8,12:8,14:7,15:8,17:0,18:0,19:8,20:8,21:9,22:2,23:8,24:1,25:8,26:9,27:9,28:9,29:8,30:8,31:8,32:8,33:8,34:8,35:8,36:8,37:9,38:2,39:7,40:8,41:7,42:8,43:8,44:9,45:0,46:8,47:8,48:0,49:8,50:9,51:9,52:9,53:9,54:0,55:9,56:8,57:9,58:9,59:8,62:9,63:0,65:7,66:8,67:8,68:8,69:9,70:9,71:8,72:9,73:8,74:9,75:9,76:9,78:8,79:2,80:8,81:8,82:8,83:9,84:8,85:8,86:8,88:8,89:9,90:8,91:8,92:8,93:8,94:0,95:8,96:9,97:9,98:9};
+var Y={"6":"1960-е","7":"1970-е","8":"1980-е","9":"1990-е","0":"2000-е","1":"2010-е","2":"2020-е"};
+var M=P?M2:M1,E=P?E2:E1;
+var cs=document.querySelectorAll('.c,.card');
+var fa=document.getElementById('fa');
+if(fa&&cs.length){
+ var A={},B={};
+ for(var i=0;i<cs.length;i++){var a=M[i],e=E[i];if(a!==undefined)A[a]=1;if(e!==undefined)B[e]=1}
+ var fe=document.getElementById('fe');
+ for(var k in A){var o=document.createElement('option');o.value=k;o.textContent=N[k];fa.appendChild(o)}
+ for(var k in B){var o=document.createElement('option');o.value=k;o.textContent=Y[k];fe.appendChild(o)}
+ /* v14 (26.12): поддержка catalog.html?artist=<имя рубрики> — предвыбор фильтра */
+ try{var Q=new URLSearchParams(location.search).get('artist');if(Q){var qi=N.indexOf(Q);if(qi>=0)fa.value=String(qi);}}catch(e){}
+ fa.onchange=fe.onchange=function(){var a=fa.value,e=fe.value;
+  for(var i=0;i<cs.length;i++){var c=cs[i],g=M[i],h=E[i];
+   c.style.display=((a&&g!==a)||(e&&h!==e))?'none':''}};
+ if(fa.value!=='')fa.onchange();
+}
+var L={"@context":"https://schema.org","@type":"ItemList","itemListElement":[]};
+for(var i=0;i<cs.length;i++){var q=cs[i].querySelector('h3 a');
+ if(q){var u=q.getAttribute('href');if(u.indexOf('//')===0)u='https:'+u;
+ L.itemListElement.push({"@type":"ListItem","position":i+P+1,"name":q.textContent,"url":u})}}
+var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(L);document.head.appendChild(s);
+})();
